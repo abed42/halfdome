@@ -1,0 +1,16 @@
+{
+  "name": "halfdome",
+  "version": "0.1.0",
+  "description": "An agent-friendly browser: every tab can be an agent, and browser use costs a fraction of the tokens.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo": "node demo.mjs",
+    "browser": "node browser.mjs",
+    "tab": "node src/tab-server.mjs",
+    "bench": "node bench/baseline.mjs"
+  }
+}

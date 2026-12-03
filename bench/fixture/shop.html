@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northern Outfitters</title>
+<style>
+body{font:15px system-ui;margin:0;color:#1c1c1e}header{display:flex;gap:16px;align-items:center;padding:14px 24px;border-bottom:1px solid #ddd}
+main{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:24px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid #ddd;border-radius:10px;padding:14px}.card h3{margin:0 0 6px}.swatch{height:90px;border-radius:8px;margin-bottom:10px}
+dialog{border:1px solid #ccc;border-radius:12px;padding:20px;min-width:340px}button{font:inherit;padding:6px 12px}input,select{font:inherit;padding:6px}
+</style>
+</head>
+<body>
+<header>
+  <strong>Northern Outfitters</strong>
+  <nav aria-label="Sections"><a href="#jackets">Jackets</a> <a href="#boots">Boots</a> <a href="#gloves">Gloves</a> <a href="#sale">Sale</a></nav>
+  <form role="search" id="search"><input type="search" aria-label="Search products" placeholder="Search"> <button>Search</button></form>
+  <button id="cart-button" aria-haspopup="dialog">Cart (<span id="cart-count">0</span>)</button>
+</header>
+<main>
+  <aside>
+    <h2>Filters</h2>
+    <form aria-label="Filters">
+      <p><label><input type="checkbox" name="waterproof"> Waterproof only</label></p>
+      <p><label><input type="checkbox" name="stock"> In stock only</label></p>
+      <p><label>Max price <select name="max"><option value="1000">Any</option><option value="100">Under €100</option><option value="200">Under €200</option></select></label></p>
+      <p><label>Sort by <select name="sort"><option value="name">Name</option><option value="price">Price, low to high</option></select></label></p>
+    </form>
+  </aside>
+  <section>
+    <h1>Winter gear</h1>
+    <p id="status" role="status">Showing 12 of 12 products</p>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+<dialog id="cart" aria-label="Your cart">
+  <h2>Your cart</h2>
+  <ul id="cart-lines"></ul>
+  <p>Total: <strong id="cart-total">€0</strong></p>
+  <form id="checkout">
+    <p><label>Email <input type="email" name="email" required></label></p>
+    <p><label>Delivery <select name="delivery"><option>Standard, 5 days</option><option>Express, 2 days</option></select></label></p>
+    <button type="submit">Place order</button> <button type="button" id="cart-close">Close</button>
+  </form>
+  <p id="order" role="alert"></p>
+</dialog>
+<script>
+const products = [
+  ["Aurora Parka", 289, true, true], ["Fjell Shell Jacket", 179, true, true], ["Tundra Down Jacket", 239, false, true],
+  ["Lappi Fleece", 79, false, true], ["Kemi Snow Boots", 149, true, true], ["Inari Hiking Boots", 129, true, false],
+  ["Rovaniemi Felt Boots", 99, false, true], ["Saariselka Mittens", 39, true, true], ["Levi Liner Gloves", 19, false, true],
+  ["Ounas Ski Gloves", 59, true, false], ["Pallas Wool Hat", 29, false, true], ["Ylläs Neck Gaiter", 24, false, true],
+].map(([name, price, waterproof, stock], i) => ({ id: i, name, price, waterproof, stock }));
+const cart = [];
+const grid = document.getElementById("grid"), filters = document.querySelector('form[aria-label="Filters"]'), search = document.querySelector("#search input");
+function render() {
+  const f = new FormData(filters), q = search.value.trim().toLowerCase();
+  let shown = products.filter((p) => (!f.get("waterproof") || p.waterproof) && (!f.get("stock") || p.stock) && p.price <= Number(f.get("max")) && p.name.toLowerCase().includes(q));
+  shown.sort((a, b) => (f.get("sort") === "price" ? a.price - b.price : a.name.localeCompare(b.name)));
+  grid.innerHTML = shown.map((p) => `<article class="card"><div class="swatch" style="background:hsl(${p.id * 29} 55% 78%)" role="img" aria-label="${p.name} photo"></div><h3>${p.name}</h3><p>€${p.price}${p.waterproof ? " · Waterproof" : ""}${p.stock ? "" : " · Out of stock"}</p><button data-id="${p.id}" ${p.stock ? "" : "disabled"} aria-label="Add ${p.name} to cart">Add to cart</button></article>`).join("");
+  document.getElementById("status").textContent = `Showing ${shown.length} of ${products.length} products`;
+}
+function renderCart() {
+  document.getElementById("cart-count").textContent = cart.length;
+  document.getElementById("cart-lines").innerHTML = cart.map((p) => `<li>${p.name}, €${p.price}</li>`).join("");
+  document.getElementById("cart-total").textContent = `€${cart.reduce((s, p) => s + p.price, 0)}`;
+}
+filters.addEventListener("change", () => setTimeout(render, 120));
+document.getElementById("search").addEventListener("submit", (e) => { e.preventDefault(); setTimeout(render, 200); });
+grid.addEventListener("click", (e) => { const id = e.target.dataset?.id; if (id !== undefined) { cart.push(products[Number(id)]); renderCart(); } });
+document.getElementById("cart-button").addEventListener("click", () => document.getElementById("cart").showModal());
+document.getElementById("cart-close").addEventListener("click", () => document.getElementById("cart").close());
+document.getElementById("checkout").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = new FormData(e.target).get("email");
+  setTimeout(() => {
+    const summary = `Order placed: ${cart.length} items, ${document.getElementById("cart-total").textContent}`;
+    document.getElementById("order").textContent = summary;
+    fetch("/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ summary, email, items: cart.map((p) => p.name) }) }).catch(() => {});
+  }, 300);
+});
+render();
+</script>
+</body>
+</html>
