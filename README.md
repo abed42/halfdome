@@ -60,9 +60,10 @@ Options: `node demo.mjs <start URL>`, `--halfdome "/path/to/Half Dome.app"` to u
 ### The Half Dome app
 
 There's nothing to build in this repo: it's plain Node with no dependencies, and everything above works in Chrome. The
-Half Dome browser itself (a fork of Ardia, with a Chromium engine) is a separate project that takes Xcode, CocoaPods and an
-engine download to build. It isn't published yet, so during the hackathon the team shares a ready build directly (Apple
-silicon Macs only). With a build in hand:
+Half Dome browser itself is a fork of Ardia with a Chromium engine. Its source is at
+[abed42/half-dome](https://github.com/abed42/half-dome) (branch `halfdome`), and it takes Xcode, CocoaPods and a
+prebuilt engine download to build, so during the hackathon the team shares a ready build directly (Apple silicon Macs
+only). With a build in hand:
 
 1. Unzip it and move `Half Dome.app` to Applications.
 2. The build isn't notarized, so clear the download quarantine once:
@@ -144,7 +145,7 @@ Copy `.env.example` to `.env` and add your `KEENABLE_API_KEY`. The `.env` file n
 
 ## Credits
 
-Built on Half Dome, a fork of the [Ardia](https://github.com/ardia-browser/ardia)
+Built on [Half Dome](https://github.com/abed42/half-dome), a fork of the [Ardia](https://github.com/ardia-browser/ardia)
 browser, and the Chrome DevTools Protocol. The baseline is Microsoft's
 [Playwright MCP](https://github.com/microsoft/playwright-mcp). Reading uses [Keenable](https://keenable.ai). Agents:
 Claude Code and Codex.
