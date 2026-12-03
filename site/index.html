@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f07c7c'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 6c.5 4.6 2.4 7.5 10 10-7.6 2.5-9.5 5.4-10 10-.5-4.6-2.4-7.5-10-10 7.6-2.5 9.5-5.4 10-10z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
 <style>
 :root {
   --blue: #2563eb;
@@ -101,7 +101,8 @@ section[id] { scroll-margin-top: 12px; }
 .hero { padding-bottom: 104px; overflow: hidden; }
 .nav { display: flex; align-items: center; gap: 40px; min-height: 76px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 21px/1 var(--display); letter-spacing: -0.02em; color: inherit; text-decoration: none; }
-.dot { flex: none; width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, var(--coral) 10%, #b98cf0 55%, var(--blue) 95%); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.92); }
+.logo { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: #fff; box-shadow: 0 1px 2px rgba(8, 14, 90, 0.2), 0 5px 12px rgba(8, 14, 90, 0.2); }
+.logo img { display: block; width: 28px; height: auto; margin-top: 1px; }
 .nav-links { display: flex; gap: 28px; }
 .nav-links a { display: block; padding: 9px 0; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; opacity: 0.92; }
 .nav-links a:hover { opacity: 1; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
@@ -117,7 +118,7 @@ section[id] { scroll-margin-top: 12px; }
 }
 .announce:hover .announce-text { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
 .announce-tile { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #fff; transform: rotate(9deg); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22); }
-.announce-tile::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, var(--coral), var(--blue)); }
+.announce-tile img { display: block; width: 27px; height: auto; margin-top: 1px; }
 
 .hero-copy { position: relative; padding-top: 78px; text-align: center; }
 .hero h1 {
@@ -287,6 +288,9 @@ section[id] { scroll-margin-top: 12px; }
 .how-cap p { margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--ink-3); text-wrap: pretty; }
 .ill { flex: 1; display: flex; align-items: flex-end; justify-content: center; min-height: 214px; margin: 28px 14px 0; padding: 28px 20px 0; border-radius: 22px 22px 0 0; background: linear-gradient(170deg, #e8ecff 0%, #f5eef7 58%, #fde8e8 100%); }
 .mini { width: 100%; max-width: 300px; border-radius: 16px 16px 0 0; background: #fff; font-size: 13px; line-height: 1.4; text-align: left; box-shadow: 0 0 0 1px rgba(28, 28, 30, 0.05), 0 -4px 26px rgba(40, 50, 140, 0.1); }
+.ntp { position: relative; width: 100%; max-width: 300px; }
+.ntp-mark { position: absolute; left: 50%; bottom: 100%; width: 132px; height: auto; margin-left: -66px; transform: translateY(12.5%); }
+.ntp .mini { position: relative; }
 .mini-input { display: flex; align-items: center; gap: 9px; padding: 13px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; }
 .mini-input .i { width: 14px; height: 14px; color: var(--ink-3); }
 .mini-input span { overflow: hidden; text-overflow: ellipsis; }
@@ -397,9 +401,7 @@ section[id] { scroll-margin-top: 12px; }
 .note { margin-top: 30px; text-align: center; font-size: 16px; color: var(--ink-3); }
 
 .cta { padding: 136px 0 20px; text-align: center; background-image: var(--grain), radial-gradient(70% 60% at 50% 0%, rgba(150, 165, 255, 0.34), rgba(150, 165, 255, 0) 70%); background-size: 200px 200px, 100% 100%; background-blend-mode: overlay, normal; }
-.app-tile { display: grid; place-items: center; width: 118px; height: 118px; margin: 0 auto 36px; border-radius: 30px; background: linear-gradient(160deg, #fff, #eceffb); box-shadow: inset 0 -3px 0 rgba(40, 50, 140, 0.08), 0 2px 4px rgba(4, 10, 60, 0.18), 0 24px 48px rgba(4, 10, 60, 0.34); }
-.app-tile span { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, var(--coral) 10%, #b98cf0 55%, var(--blue) 95%); color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35); }
-.app-tile .i { width: 30px; height: 30px; }
+.app-icon { display: block; width: 156px; height: 156px; margin: 0 auto 22px; filter: drop-shadow(0 18px 26px rgba(4, 10, 60, 0.34)); }
 .cta .h2 { max-width: 13ch; margin: 0 auto; color: #fff; }
 .cta .btn { margin-top: 36px; }
 .cta-small { margin-top: 16px; font-size: 13.5px; color: rgba(255, 255, 255, 0.74); }
@@ -504,9 +506,7 @@ section[id] { scroll-margin-top: 12px; }
   .plan { padding: 30px 26px 28px; border-radius: 26px; }
   .price { font-size: 64px; }
   .cta { padding-top: 100px; }
-  .app-tile { width: 100px; height: 100px; border-radius: 26px; margin-bottom: 30px; }
-  .app-tile span { width: 58px; height: 58px; }
-  .app-tile .i { width: 26px; height: 26px; }
+  .app-icon { width: 132px; height: 132px; margin-bottom: 18px; }
   .also-wrap { margin-top: 64px; }
   .also { flex-direction: column; align-items: center; gap: 18px; }
   .also li { width: 220px; }
@@ -564,7 +564,7 @@ section[id] { scroll-margin-top: 12px; }
 
 <header class="hero grain wb">
   <nav class="nav wrap" aria-label="Main">
-    <a class="brand" href="#main"><span class="dot" aria-hidden="true"></span>Half Dome</a>
+    <a class="brand" href="#main"><span class="logo" aria-hidden="true"><img src="mark.png" alt="" width="132" height="68"></span>Half Dome</a>
     <ul class="nav-links">
       <li><a href="#how">How it works</a></li>
       <li><a href="#benchmarks">Benchmarks</a></li>
@@ -573,7 +573,7 @@ section[id] { scroll-margin-top: 12px; }
     </ul>
     <a class="btn btn-white btn-sm" href="https://github.com/abed42/halfdome">GitHub</a>
   </nav>
-  <a class="announce" href="https://github.com/abed42/halfdome"><span class="announce-text">Built in a day at Arctic Express 2026 · see the code →</span><span class="announce-tile" aria-hidden="true"></span></a>
+  <a class="announce" href="https://github.com/abed42/halfdome"><span class="announce-text">Built in a day at Arctic Express 2026 · see the code →</span><span class="announce-tile" aria-hidden="true"><img src="mark.png" alt="" width="132" height="68"></span></a>
 
   <div class="wrap hero-copy">
     <div class="hero-top">
@@ -703,11 +703,14 @@ section[id] { scroll-margin-top: 12px; }
             <p>Type a task in the command bar and pick Ask agent.</p>
           </div>
           <div class="ill" aria-hidden="true">
-            <div class="mini">
-              <div class="mini-input"><svg class="i"><use href="#search"/></svg><span>Buy white Nike Air Force 1 '07 in size 42…</span></div>
-              <div class="mini-rows">
-                <div class="mini-row on"><span class="mini-ico agent"><svg class="i"><use href="#spark"/></svg></span><span><b>Ask agent</b><small>Does it in this tab</small></span><kbd>↵</kbd></div>
-                <div class="mini-row"><span class="mini-ico"><svg class="i"><use href="#search"/></svg></span><span>Search with Keenable</span></div>
+            <div class="ntp">
+              <img class="ntp-mark" src="mark.png" alt="" width="132" height="68">
+              <div class="mini">
+                <div class="mini-input"><svg class="i"><use href="#search"/></svg><span>Buy white Nike Air Force 1 '07 in size 42…</span></div>
+                <div class="mini-rows">
+                  <div class="mini-row on"><span class="mini-ico agent"><svg class="i"><use href="#spark"/></svg></span><span><b>Ask agent</b><small>Does it in this tab</small></span><kbd>↵</kbd></div>
+                  <div class="mini-row"><span class="mini-ico"><svg class="i"><use href="#search"/></svg></span><span>Search with Keenable</span></div>
+                </div>
               </div>
             </div>
           </div>
@@ -937,7 +940,7 @@ Changed:
 
   <section class="cta grain wt" aria-labelledby="cta-title">
     <div class="wrap">
-      <div class="app-tile" aria-hidden="true"><span><svg class="i"><use href="#spark"/></svg></span></div>
+      <img class="app-icon" src="app-icon.png" alt="" width="156" height="156">
       <h2 class="h2" id="cta-title">Ready to hand a tab to your agent?</h2>
       <a class="btn btn-white" href="https://github.com/abed42/halfdome"><svg class="i" aria-hidden="true"><use href="#spark"/></svg>Get Half Dome</a>
       <p class="cta-small">3 agent tasks free, then 100 for €9</p>
@@ -955,7 +958,7 @@ Changed:
 <footer class="site-foot grain">
   <div class="wrap foot">
     <span class="squiggle" aria-hidden="true" style="width:100%"></span>
-    <a class="brand" href="#main"><span class="dot" aria-hidden="true"></span>Half Dome</a>
+    <a class="brand" href="#main"><span class="logo" aria-hidden="true"><img src="mark.png" alt="" width="132" height="68"></span>Half Dome</a>
     <ul class="credits">
       <li>Built at Arctic Express 2026</li>
       <li>A fork of the open-source <a href="https://github.com/ardia-browser/ardia">Ardia</a> browser</li>
