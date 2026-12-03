@@ -1,5 +1,5 @@
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { browserInfo, connectBrowser, freePort, sleep } from "./cdp.mjs";
@@ -59,7 +59,10 @@ async function launchChrome({ executable, headless = false, port }) {
 
 async function launchHalfDome({ app, hidden = false, port, env = {} }) {
   if (!app || !existsSync(app)) throw new Error("pass --app <path to Half Dome.app>");
+  if (existsSync(join(app, "Contents/Resources/main.jsbundle")) === false && !pidListening(8081))
+    console.error("Note: a Debug build of Half Dome loads its UI from a dev server on port 8081, and none is running. Start one (the Half Dome Dev launcher, or pnpm dev in the Half Dome repo) or use a Release build.");
   const data = mkdtempSync(join(tmpdir(), "halfdome-profile-"));
+  writeFileSync(join(data, "onboarding.json"), JSON.stringify({ version: 1, completedAt: 1 }));
   const variables = {
     ARDIA_DATA_DIR: data,
     ARDIA_REMOTE_DEBUGGING_PORT: String(port),

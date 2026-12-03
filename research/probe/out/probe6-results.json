@@ -1,0 +1,46 @@
+{
+  "hiddenTab": {
+    "bgVisibility": "hidden",
+    "hidden": {
+      "mousePressed": {
+        "ok": true,
+        "ms": 17
+      },
+      "mouseReleased": {
+        "ok": true,
+        "ms": 3
+      },
+      "queryAXTree": {
+        "ok": false,
+        "ms": 8002,
+        "error": "timeout Accessibility.queryAXTree after 8000 ms"
+      },
+      "getFullAXTree": {
+        "ok": true,
+        "ms": 6
+      },
+      "screenshot": {
+        "ok": true,
+        "ms": 45
+      },
+      "insertText": {
+        "ok": true,
+        "ms": 6
+      }
+    },
+    "withFocusEmulation": {
+      "mousePressed": {
+        "ok": true,
+        "ms": 6
+      },
+      "mouseReleased": {
+        "ok": true,
+        "ms": 1
+      },
+      "queryAXTree": {
+        "ok": true,
+        "ms": 9
+      }
+    }
+  }
+}

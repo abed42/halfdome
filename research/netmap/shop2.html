@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northern Outfitters</title>
+<meta name="csrf-token" content="__CSRF__">
+</head>
+<body>
+<header>
+  <strong>Northern Outfitters</strong>
+  <form role="search" id="search"><input type="search" name="q" aria-label="Search products"> <button>Search</button></form>
+  <button id="cart-button" aria-haspopup="dialog">Cart (<span id="count">0</span>)</button>
+</header>
+<main>
+  <h1>Winter gear</h1>
+  <p id="status" role="status"></p>
+  <div id="grid"></div>
+</main>
+<dialog id="cart" aria-label="Your cart">
+  <h2>Your cart</h2>
+  <ul id="lines"></ul>
+  <p>Total: <strong id="total">€0</strong></p>
+  <form id="checkout">
+    <p><label>Email <input type="email" name="email" required></label></p>
+    <p><label>Delivery <select name="delivery"><option value="standard">Standard, 5 days</option><option value="express">Express, 2 days</option></select></label></p>
+    <button type="submit">Place order</button>
+  </form>
+  <p id="order" role="alert"></p>
+</dialog>
+<script>
+const csrf = document.querySelector('meta[name="csrf-token"]').content;
+const $ = (id) => document.getElementById(id);
+const api = (path, opts = {}) => fetch(path, { ...opts, headers: { "content-type": "application/json", "x-csrf-token": csrf } }).then((r) => r.json());
+function renderGrid(data) {
+  $("grid").innerHTML = data.items.map((p) => '<article><h3>' + p.name + '</h3><p>€' + p.price + (p.stock ? '' : ' · Out of stock') + '</p><button data-sku="' + p.sku + '"' + (p.stock ? '' : ' disabled') + ' aria-label="Add ' + p.name + ' to cart">Add to cart</button></article>').join("");
+  $("status").textContent = "Showing " + data.items.length + " of " + data.total + " products";
+}
+function renderCart(c) {
+  $("count").textContent = c.count;
+  $("lines").innerHTML = c.items.map((i) => '<li>' + i.name + ' x ' + i.qty + ', €' + i.price + '</li>').join("");
+  $("total").textContent = "€" + c.total;
+}
+api("/api/products").then(renderGrid);
+api("/api/cart").then(renderCart);
+$("search").addEventListener("submit", (e) => { e.preventDefault(); api("/api/products?q=" + encodeURIComponent(new FormData(e.target).get("q"))).then(renderGrid); });
+$("grid").addEventListener("click", (e) => { const sku = e.target.dataset && e.target.dataset.sku; if (sku) api("/api/cart/items", { method: "POST", body: JSON.stringify({ sku, qty: 1 }) }).then(renderCart); });
+$("cart-button").addEventListener("click", () => $("cart").showModal());
+$("checkout").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  api("/api/checkout", { method: "POST", body: JSON.stringify({ email: f.get("email"), delivery: f.get("delivery"), idempotencyKey: crypto.randomUUID() }) })
+    .then((o) => { $("order").textContent = "Order " + o.orderId + " placed: " + o.items.length + " item, total €" + o.total; renderCart({ count: 0, items: [], total: 0 }); });
+});
+setInterval(() => fetch("/api/notifications").catch(() => {}), 700);
+document.addEventListener("click", () => navigator.sendBeacon("/collect", JSON.stringify({ ev: "click", t: Date.now() })));
+navigator.sendBeacon("/collect", JSON.stringify({ ev: "load", t: Date.now() }));
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "http://127.0.0.1:58241/shop": {
+    "url": "http://127.0.0.1:58241/shop",
+    "error": "Page.getAnnotatedPageContent: {\"code\":-32000,\"message\":\"Failed to get annotated page content\"}"
+  },
+  "https://en.wikipedia.org/wiki/Chromium_(web_browser)": {
+    "url": "https://en.wikipedia.org/wiki/Chromium_(web_browser)",
+    "error": "Page.getAnnotatedPageContent: {\"code\":-32000,\"message\":\"Failed to get annotated page content\"}"
+  },
+  "https://github.com/microsoft/playwright": {
+    "url": "https://github.com/microsoft/playwright",
+    "error": "Page.getAnnotatedPageContent: {\"code\":-32000,\"message\":\"Failed to get annotated page content\"}"
+  }
+}

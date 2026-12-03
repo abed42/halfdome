@@ -1,0 +1,185 @@
+{
+ "source": "Online-Mind2Web (OSU NLP Group), github.com/OSU-NLP-Group/Online-Mind2Web, CC BY 4.0: a 20-task subset chosen from tasks both Browser Use and Operator completed, avoiding sign-in, purchases and US zip-code tasks",
+ "tasks": [
+  {
+   "task_id": "ade4c09ad3fdb1607209750924cd232f",
+   "task": "Compare available plans for the AeroAPI on Flightaware.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "fb7b4f784cfde003e2548fdf4e8d6b4f",
+   "task": "Open the page with an overview of the submission of releases on Discogs.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "92a3d4236f167af4afdc08876a902ba6",
+   "task": "Find a 2022 Tesla Model 3 on CarMax.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "323bd85e3559655d89e5496b951a25e8",
+   "task": "Tell me information about what identification I need to bring on my trip on Amtrak.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "0"
+   }
+  },
+  {
+   "task_id": "62f1626ce249c31098854f8b38bdd6cf",
+   "task": "Find Playstation 5 digital edition on gamestop.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "561693d6eec7bbfba3fefe9e4b26decb",
+   "task": "Browse Marriott Bonvoy credit cards on Marriott.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "b7a9a6b5d451164c09bbd27b670bc2ae",
+   "task": "Show me the list of Men's Blazers, Black, Size M on Uniqlo.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "4091bdd3fa64a5b0d912bc08eaf9c824",
+   "task": "Find the list of neighborhood maps for Brooklyn on new.mta.info.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "34ccd15a8ea8fd3895af83f5ccf62369",
+   "task": "Find out what to do when I lose an item on a bus on us.megabus.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "c698ff3fc0f6cbce39947c597ab5749b",
+   "task": "Browse the page with event planning tips on Eventbrite.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "b6d10e9bd19b4009a02dea0e98f4e1ae",
+   "task": "Check the current standings for MLS on Fox Sports.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "95cad96f2e43f3c0d8efad1331c77c8c",
+   "task": "View the list of the Most Popular TV on rotten tomatoes.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "bf3b311cc8dce16d3de844f4b5875dfd",
+   "task": "Compare Apple watches and  learn more about the ultra version on apple.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "38203be65401943aea2179c4c680059a",
+   "task": "Check the status of bus S92 for any disruptions on new.mta.info.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "71f8de1834599fba443f40dbbfab8edd",
+   "task": "Search for papers related to reinforcement learning under the topics of computer science and mathematics on arxiv, with recent submission dates between September 2024 and January 2025.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "871e7771cecb989972f138ecc373107b",
+   "task": "Find the weather for Vancouver, British Columbia for the next seven days.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "1fc28d91d25ccd1c6ba268101326a654",
+   "task": "Find the 5-day price chart for Bitcoin.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "6b5be1764692d1dc8f17dc4375b2daa8",
+   "task": "Show me historical data for EUR/USD.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "16200f51d63f0a47a58fa17acd49e368",
+   "task": "Find a recipe that includes eggplant and mushrooms.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  },
+  {
+   "task_id": "9586827ad04ee2362f4f0076bf0f0468",
+   "task": "Find the side effects of taking Montelukast.",
+   "others": {
+    "Browser Use": "1",
+    "Operator": "1",
+    "Claude Computer Use 3.7": "1"
+   }
+  }
+ ]
+}

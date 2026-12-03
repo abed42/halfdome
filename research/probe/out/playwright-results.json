@@ -1,0 +1,124 @@
+{
+  "playwright": "1.64.0",
+  "browser": "153.0.8010.12",
+  "http://127.0.0.1:57699/": {
+    "url": "http://127.0.0.1:57699/",
+    "domElements": 121,
+    "playwrightAiSnapshot": {
+      "firstMs": 26,
+      "medianMs": 3,
+      "medianRendererMs": 2,
+      "chars": 4746,
+      "approxTokens": 1187,
+      "refs": 92
+    },
+    "cdpGetFullAXTree": {
+      "firstMs": 10,
+      "medianMs": 2,
+      "medianRendererMs": 1,
+      "bytes": 93286,
+      "approxTokens": 23322,
+      "axNodes": 226
+    },
+    "prototypeCompact": {
+      "chars": 2159,
+      "approxTokens": 540,
+      "elements": 28,
+      "noTextChars": 1898,
+      "noTextApproxTokens": 475
+    },
+    "cdpCaptureSnapshotMinimal": {
+      "firstMs": 2,
+      "medianMs": 1,
+      "medianRendererMs": 0,
+      "bytes": 20839
+    },
+    "viewportJpegBase64Bytes": 77224,
+    "viewportImageTokensByFormula": 1366,
+    "cdpQueryAXTreeButtonOnce": {
+      "ms": 6,
+      "matches": 14,
+      "bytes": 11942
+    }
+  },
+  "https://en.wikipedia.org/wiki/Chromium_(web_browser)": {
+    "url": "https://en.wikipedia.org/wiki/Chromium_(web_browser)",
+    "domElements": 7640,
+    "playwrightAiSnapshot": {
+      "firstMs": 121,
+      "medianMs": 61,
+      "medianRendererMs": 56,
+      "chars": 218234,
+      "approxTokens": 54559,
+      "refs": 1709
+    },
+    "cdpGetFullAXTree": {
+      "firstMs": 83,
+      "medianMs": 68,
+      "medianRendererMs": 42,
+      "bytes": 2996472,
+      "approxTokens": 749118,
+      "axNodes": 8023
+    },
+    "prototypeCompact": {
+      "chars": 44218,
+      "approxTokens": 11055,
+      "elements": 780,
+      "noTextChars": 25998,
+      "noTextApproxTokens": 6500
+    },
+    "cdpCaptureSnapshotMinimal": {
+      "firstMs": 27,
+      "medianMs": 27,
+      "medianRendererMs": 17,
+      "bytes": 1679323
+    },
+    "viewportJpegBase64Bytes": 172040,
+    "viewportImageTokensByFormula": 1366,
+    "cdpQueryAXTreeButtonOnce": {
+      "ms": 20,
+      "matches": 14,
+      "bytes": 12416
+    }
+  },
+  "https://github.com/microsoft/playwright": {
+    "url": "https://github.com/microsoft/playwright",
+    "domElements": 3017,
+    "playwrightAiSnapshot": {
+      "firstMs": 70,
+      "medianMs": 26,
+      "medianRendererMs": 26,
+      "chars": 73368,
+      "approxTokens": 18342,
+      "refs": 867
+    },
+    "cdpGetFullAXTree": {
+      "firstMs": 31,
+      "medianMs": 22,
+      "medianRendererMs": 12,
+      "bytes": 1317817,
+      "approxTokens": 329454,
+      "axNodes": 3570
+    },
+    "prototypeCompact": {
+      "chars": 19071,
+      "approxTokens": 4768,
+      "elements": 283,
+      "noTextChars": 11571,
+      "noTextApproxTokens": 2893
+    },
+    "cdpCaptureSnapshotMinimal": {
+      "firstMs": 11,
+      "medianMs": 11,
+      "medianRendererMs": 7,
+      "bytes": 585947
+    },
+    "viewportJpegBase64Bytes": 141556,
+    "viewportImageTokensByFormula": 1366,
+    "cdpQueryAXTreeButtonOnce": {
+      "ms": 7,
+      "matches": 35,
+      "bytes": 26220
+    }
+  }
+}

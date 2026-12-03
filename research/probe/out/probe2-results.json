@@ -1,0 +1,150 @@
+{
+  "axBurstDetail": {
+    "burst": [
+      {
+        "atMs": 3,
+        "nodes": 1,
+        "roles": "button",
+        "names": "n0"
+      },
+      {
+        "atMs": 12,
+        "nodes": 1,
+        "roles": "button",
+        "names": "n1"
+      },
+      {
+        "atMs": 28,
+        "nodes": 1,
+        "roles": "button",
+        "names": "n4"
+      },
+      {
+        "atMs": 43,
+        "nodes": 1,
+        "roles": "button",
+        "names": "n6"
+      },
+      {
+        "atMs": 62,
+        "nodes": 1,
+        "roles": "button",
+        "names": "n9"
+      },
+      {
+        "atMs": 79,
+        "nodes": 1,
+        "roles": "button",
+        "names": "n12"
+      },
+      {
+        "atMs": 95,
+        "nodes": 1,
+        "roles": "button",
+        "names": "n15"
+      },
+      {
+        "atMs": 112,
+        "nodes": 1,
+        "roles": "button",
+        "names": "n17"
+      },
+      {
+        "atMs": 127,
+        "nodes": 1,
+        "roles": "button",
+        "names": "n19"
+      }
+    ]
+  },
+  "nodesUpdatedAfterGetPartialAXTree": 0,
+  "nodesUpdatedAfterGetAXNodeAndAncestors": {
+    "events": 1,
+    "ancestorsReturned": 5
+  },
+  "attribution": {
+    "freshPageScriptClick": {
+      "hasUserGesture": false
+    },
+    "runtimeEvaluateUserGestureTrue": {
+      "hasUserGesture": [
+        false,
+        true
+      ]
+    },
+    "asyncChain": [
+      {
+        "description": "(sync)",
+        "functions": [
+          "fetchLater"
+        ]
+      },
+      {
+        "description": "setTimeout",
+        "functions": [
+          "scheduleFetch",
+          "onLaterClick"
+        ]
+      }
+    ],
+    "asyncChainHasUserGesture": true
+  },
+  "backgroundThrottling": {
+    "before": {
+      "fgTicks": 250,
+      "bgTicks": 3,
+      "bgRaf": 0,
+      "bgVisibility": "hidden"
+    },
+    "afterFocusEmulation": {
+      "bgTicks": 246,
+      "bgRaf": 60,
+      "bgVisibility": "visible"
+    }
+  },
+  "realPage": {
+    "visibility": "visible",
+    "queryAXTreeLinks": [
+      {
+        "ms": 67,
+        "matches": 808,
+        "bytes": 604572
+      },
+      {
+        "ms": 50,
+        "matches": 808,
+        "bytes": 604572
+      },
+      {
+        "ms": 47,
+        "matches": 808,
+        "bytes": 604572
+      },
+      {
+        "ms": 62,
+        "matches": 808,
+        "bytes": 604572
+      },
+      {
+        "ms": 39,
+        "matches": 808,
+        "bytes": 604572
+      }
+    ],
+    "queryAXTreeByName": [
+      {
+        "ms": 33,
+        "matches": 1
+      },
+      {
+        "ms": 34,
+        "matches": 1
+      },
+      {
+        "ms": 33,
+        "matches": 1
+      }
+    ],
+    "mouseMovedMedianMs": 16.88
+  }
+}

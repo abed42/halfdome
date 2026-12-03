@@ -57,6 +57,35 @@ the page and waits for you to type `yes`.
 Options: `node demo.mjs <start URL>`, `--halfdome "/path/to/Half Dome.app"` to use Half Dome instead of Chrome,
 `--no-keenable`, `--model opus`.
 
+### The Half Dome app
+
+There's nothing to build in this repo: it's plain Node with no dependencies, and everything above works in Chrome. The
+Half Dome browser itself (a fork of Ardia, with a Chromium engine) lives in its own repo and takes Xcode, CocoaPods and an
+engine download to build, so for the hackathon we pass around a ready build instead:
+
+1. Download `Half-Dome-arm64.zip` from the repo's [team build release](https://github.com/abed42/halfdome/releases/tag/team-build-1)
+   (Apple silicon Macs only). Unzip it and move `Half Dome.app` to Applications.
+2. The build isn't notarized, so clear the download quarantine once:
+
+   ```bash
+   xattr -dr com.apple.quarantine "/Applications/Half Dome.app"
+   ```
+
+3. Run the demo in it: `node demo.mjs --halfdome "/Applications/Half Dome.app"`.
+
+### The agent panel
+
+In Half Dome, type a task in the command bar and pick **✦ Ask agent**. A panel opens on the right of the window. It shows
+each step as the agent works in that tab, asks before anything is bought, and ends with the time, step count and cost.
+
+1. Build the plugin: `HALFDOME_REPO=<half-dome checkout> node plugin/half-dome-agent/build.mjs`. It reads
+   `HALFDOME_AGENT_TOKEN` from `.env` and creates it if it's missing. Half Dome loads the plugin from
+   `<config folder>/plugins/half-dome-agent`. Approve it in Settings › Plugins, and again whenever `plugin.json` changes.
+2. Start the runner beside the browser: `node agent-server.mjs`. It listens on port 47321 and finds the browser's
+   DevTools port by itself; pass `--cdp <port>` to set it.
+3. The runner serves the panel's UI from `panel/panel.js` and `panel/panel.css`, so changes there need no plugin
+   rebuild: they show up the next time the panel loads.
+
 ### Use it from your own coding agent
 
 ```bash

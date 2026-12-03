@@ -1,0 +1,216 @@
+{
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/153.0.8010.12",
+    "revision": "@971a7443b0c9b0a9b2860529b33331b76077ec62",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+    "jsVersion": "15.3.76.4"
+  },
+  "roundTripRuntimeEvaluateMedianMs": 0.24,
+  "shop": {
+    "url": "http://127.0.0.1:57235/shop",
+    "domElements": 121,
+    "getFullAXTree": {
+      "label": "Accessibility.getFullAXTree",
+      "runs": 5,
+      "firstMs": 6,
+      "medianMs": 3,
+      "bytes": 93669,
+      "approxTokens": 23417,
+      "firstRendererTaskMs": 4,
+      "medianRendererTaskMs": 2,
+      "medianLayoutMs": 0,
+      "axNodes": 226,
+      "ignoredNodes": 21,
+      "actionableNodes": 28,
+      "nameSourcesBytes": 27669
+    },
+    "queryAXTreeButtons": {
+      "label": "Accessibility.queryAXTree role=button",
+      "runs": 5,
+      "firstMs": 1,
+      "medianMs": 15,
+      "bytes": 12006,
+      "approxTokens": 3002,
+      "firstRendererTaskMs": 1,
+      "medianRendererTaskMs": 1,
+      "medianLayoutMs": 0,
+      "matches": 14
+    },
+    "captureSnapshotMinimal": {
+      "label": "DOMSnapshot.captureSnapshot minimal",
+      "runs": 5,
+      "firstMs": 2,
+      "medianMs": 1,
+      "bytes": 21045,
+      "approxTokens": 5261,
+      "firstRendererTaskMs": 1,
+      "medianRendererTaskMs": 0,
+      "medianLayoutMs": 0,
+      "snapshotNodes": 237,
+      "layoutNodes": 151,
+      "isClickable": 16
+    },
+    "captureSnapshotPaintRects": {
+      "label": "DOMSnapshot.captureSnapshot paintOrder+rects+2 styles",
+      "runs": 5,
+      "firstMs": 2,
+      "medianMs": 1,
+      "bytes": 26682,
+      "approxTokens": 6671,
+      "firstRendererTaskMs": 1,
+      "medianRendererTaskMs": 1,
+      "medianLayoutMs": 0
+    },
+    "getDocumentFull": {
+      "label": "DOM.getDocument depth=-1 pierce",
+      "runs": 5,
+      "firstMs": 2,
+      "medianMs": 1,
+      "bytes": 48658,
+      "approxTokens": 12165,
+      "firstRendererTaskMs": 1,
+      "medianRendererTaskMs": 0,
+      "medianLayoutMs": 0
+    },
+    "screenshotPng": {
+      "label": "Page.captureScreenshot png 1280x800@1x",
+      "runs": 3,
+      "firstMs": 25,
+      "medianMs": 44,
+      "bytes": 85426,
+      "approxTokens": 21357,
+      "firstRendererTaskMs": 0,
+      "medianRendererTaskMs": 0,
+      "medianLayoutMs": 0
+    },
+    "screenshotJpeg": {
+      "label": "Page.captureScreenshot jpeg q70 1280x800@1x",
+      "runs": 3,
+      "firstMs": 27,
+      "medianMs": 32,
+      "bytes": 77302,
+      "approxTokens": 19326,
+      "firstRendererTaskMs": 0,
+      "medianRendererTaskMs": 0,
+      "medianLayoutMs": 0
+    }
+  },
+  "real": {
+    "error": "timeout Accessibility.queryAXTree"
+  },
+  "axIncremental": {
+    "nodesUpdatedAfterGetFullAXTree": 0,
+    "lazyWalk": {
+      "calls": 81,
+      "bytes": 40366,
+      "ms": 15
+    },
+    "afterLazyWalk": {
+      "events": 1,
+      "nodesPerEvent": [
+        1
+      ],
+      "bytes": [
+        775
+      ],
+      "firstEventLatencyMs": 1,
+      "roles": [
+        "button"
+      ]
+    },
+    "burst20MutationsOver100ms": {
+      "events": 9,
+      "offsetsMs": [
+        2,
+        10,
+        28,
+        44,
+        60,
+        77,
+        93,
+        110,
+        128
+      ]
+    },
+    "insertNewButton": {
+      "events": 1,
+      "roles": [
+        "generic"
+      ],
+      "firstEventLatencyMs": 2
+    },
+    "loadCompleteOnNavigation": 1
+  },
+  "domMutationEvents": {
+    "domEventsWithoutGetDocument": [],
+    "getDocumentBytes": 4816,
+    "domEventsAfterGetDocument": [
+      "DOM.childNodeInserted(389B)",
+      "DOM.attributeModified(149B)",
+      "DOM.characterDataModified(153B)"
+    ]
+  },
+  "inputAndNetwork": {
+    "getBoxModelMedianMs": 0.26,
+    "dispatchMousePressedMedianMs": 0.5,
+    "dispatchMouseReleasedMedianMs": 0.46,
+    "cdpClick": {
+      "trustedFlags": "[true,true,true]",
+      "requests": 10,
+      "initiatorType": "script",
+      "initiatorHasStack": true,
+      "initiatorTopFrame": "",
+      "hasUserGesture": true
+    },
+    "scriptClick": {
+      "trustedFlags": "[false]",
+      "hasUserGesture": true
+    },
+    "timeoutFetchWithAsyncStacks": {
+      "requests": 1,
+      "stackChain": [
+        "(sync)",
+        "setTimeout"
+      ],
+      "hasUserGesture": true
+    },
+    "insertTextMedianMs": 0.41,
+    "insertTextEvents": "{\"keydown\":0,\"beforeinput\":10,\"input\":10}",
+    "dispatchKeyDownUpPairMedianMs": 0.68,
+    "keyEvents": "{\"keydown\":10,\"input\":10}"
+  },
+  "lifecycleAndBinding": {
+    "lifecycleOnNavigation": [
+      "init@5",
+      "DOMContentLoaded@7",
+      "load@11",
+      "firstMeaningfulPaintCandidate@29",
+      "firstContentfulPaint@29",
+      "firstPaint@29",
+      "networkAlmostIdle@994",
+      "firstMeaningfulPaint@994",
+      "networkIdle@994"
+    ],
+    "lifecycleAfterClickThatFetches": [],
+    "bindingEvalPlusEventMedianMs": 0.3
+  },
+  "headlessVisibility": {
+    "visibility": {
+      "first": "visible",
+      "backgroundTarget": "hidden"
+    },
+    "intervalTicksIn1s": {
+      "first": 250,
+      "backgroundTarget": 2
+    },
+    "hasFocusBefore": {
+      "first": true,
+      "backgroundTarget": false
+    },
+    "backgroundAfterFocusEmulation": {
+      "visibility": "visible",
+      "hasFocus": true
+    }
+  }
+}

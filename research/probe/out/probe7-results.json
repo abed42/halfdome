@@ -1,0 +1,94 @@
+{
+  "https://en.wikipedia.org/wiki/Chromium_(web_browser)": {
+    "url": "https://en.wikipedia.org/wiki/Chromium_(web_browser)",
+    "getEventListeners": {
+      "firstMs": 9,
+      "medianMs": 7,
+      "bytes": 361179,
+      "listeners": 551,
+      "nodesWithListeners": 365,
+      "nodesWithClickLikeListeners": 204,
+      "topTypes": [
+        [
+          "click",
+          207
+        ],
+        [
+          "mouseover",
+          126
+        ],
+        [
+          "mouseout",
+          126
+        ],
+        [
+          "keydown",
+          28
+        ],
+        [
+          "beforematch",
+          19
+        ],
+        [
+          "input",
+          10
+        ],
+        [
+          "keyup",
+          9
+        ],
+        [
+          "change",
+          9
+        ]
+      ]
+    },
+    "domSnapshotIsClickable": 2425
+  },
+  "https://github.com/microsoft/playwright": {
+    "url": "https://github.com/microsoft/playwright",
+    "getEventListeners": {
+      "firstMs": 25,
+      "medianMs": 19,
+      "bytes": 1050812,
+      "listeners": 1436,
+      "nodesWithListeners": 282,
+      "nodesWithClickLikeListeners": 222,
+      "topTypes": [
+        [
+          "click",
+          237
+        ],
+        [
+          "keydown",
+          72
+        ],
+        [
+          "mouseover",
+          51
+        ],
+        [
+          "keyup",
+          50
+        ],
+        [
+          "mouseleave",
+          43
+        ],
+        [
+          "error",
+          34
+        ],
+        [
+          "load",
+          34
+        ],
+        [
+          "focus",
+          26
+        ]
+      ]
+    },
+    "domSnapshotIsClickable": 434
+  }
+}

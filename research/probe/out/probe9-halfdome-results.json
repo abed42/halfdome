@@ -1,0 +1,87 @@
+{
+  "pages": {
+    "local/shop": {
+      "loaded": true,
+      "apcActionable": {
+        "ok": true,
+        "firstMs": 11,
+        "medianMs": 4,
+        "protobufBytes": 9150,
+        "base64Chars": 12200
+      },
+      "apcDefault": {
+        "ok": true,
+        "firstMs": 1,
+        "medianMs": 1,
+        "protobufBytes": 4326,
+        "base64Chars": 5768
+      },
+      "fullAXTree": {
+        "nodes": 262,
+        "bytes": 102627,
+        "firstMs": 11,
+        "medianMs": 3
+      },
+      "webmcpEnable": "ok"
+    },
+    "https://github.com/microsoft/playwright": {
+      "loaded": true,
+      "apcActionable": {
+        "ok": true,
+        "firstMs": 16,
+        "medianMs": 14,
+        "protobufBytes": 120846,
+        "base64Chars": 161128
+      },
+      "apcDefault": {
+        "ok": true,
+        "firstMs": 5,
+        "medianMs": 4,
+        "protobufBytes": 64017,
+        "base64Chars": 85356
+      },
+      "fullAXTree": {
+        "nodes": 6656,
+        "bytes": 1960396,
+        "firstMs": 63,
+        "medianMs": 44
+      },
+      "webmcpEnable": "ok"
+    },
+    "https://en.wikipedia.org/wiki/Chromium_(web_browser)": {
+      "loaded": true,
+      "apcActionable": {
+        "ok": true,
+        "firstMs": 56,
+        "medianMs": 41,
+        "protobufBytes": 764634,
+        "base64Chars": 1019512
+      },
+      "apcDefault": {
+        "ok": true,
+        "firstMs": 22,
+        "medianMs": 22,
+        "protobufBytes": 419046,
+        "base64Chars": 558728
+      },
+      "fullAXTree": {
+        "nodes": 19078,
+        "bytes": 5724038,
+        "firstMs": 141,
+        "medianMs": 134
+      },
+      "webmcpEnable": "ok"
+    }
+  },
+  "instance": {
+    "pid": 5948,
+    "port": 59196
+  },
+  "version": {
+    "browser": "Chrome/158.0.8127.36",
+    "protocol": "1.3"
+  },
+  "quit": {
+    "how": "quit"
+  }
+}

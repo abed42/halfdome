@@ -1,0 +1,131 @@
+{
+  "pages": {
+    "local/shop": {
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 800
+      },
+      "apcViewportField": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "apc": {
+        "protobufBytes": 11883,
+        "ms": 8,
+        "decodeAndRenderMs": 5,
+        "nodes": 152,
+        "onScreenNodes": 70,
+        "actionable": 24,
+        "actionableOnScreen": 13,
+        "nonSemanticClickable": 1,
+        "nonSemanticOnScreen": 1,
+        "weakContainersSkipped": 1,
+        "clickableNotInAxActionable": 1,
+        "viewportTokens": 122,
+        "wholeTokens": 322
+      },
+      "ax": {
+        "bytes": 93658,
+        "ms": 10,
+        "nodes": 226,
+        "actionable": 28,
+        "viewportTokens": 362,
+        "wholeTokens": 541,
+        "wholeTokensNoText": 476,
+        "domSnapshotBytes": 0
+      },
+      "apcViewportSample": "Northern Outfitters\n[e20] link \"Jackets\"\n[e22] link \"Boots\"\n[e24] link \"Gloves\"\n[e26] link \"Sale\"\n[e4] field \"Search products\"\n[e31] button\n[e32] field\n## Filters\n[e5] field \"waterproof\"\nWaterproof only\n[e6] field \"stock\"\nIn stock only Max price\n[e7] field \"max\"\nSort by\n[e8] field \"sort\"\n## Winter gear\nShowing 12 of 12 products\n## Aurora Parka\n€289 · Waterproof\n[e71] field \"Add Aurora Parka to cart\"\n## Fjell Shell Jacket\n€179 · Waterproof\n[e13] field \"Add Fjell Shell Jacket to cart\"",
+      "axViewportSample": "banner:\n  Northern Outfitters\n  navigation \"Sections\":\n    [e20] link \"Jackets\"\n    [e22] link \"Boots\"\n    [e24] link \"Gloves\"\n    [e26] link \"Sale\"\n  search:\n    [e4] searchbox \"Search products\"\n    [e32] button \"Search\"\n  [e34] button \"Cart (0)\"\nmain:\n  ## Filters\n  form \"Filters\":\n    [e5] checkbox \"Waterproof only\"\n    [e6] checkbox \"In stock only\"\n    Max price\n    [e7] combobox \"Max price\" value=\"Any\" (collapsed)\n      [e171] option \"Any\" (selected)\n      [e172] option \"Under €100\"\n      [e173] option \"Under €200\"\n    Sort by\n    [e8] combobox \"Sort by\" value=\"Name\" (collapsed)\n      [e175] option \"Name\" (selected)\n      [e176] option \"Price, low to high\"\n  # Winter gear\n  Showing 12 of 12 products\n  image \"Aurora Parka photo\"\n  ### Aurora Parka\n  €289 · Waterproof"
+    },
+    "https://github.com/microsoft/playwright": {
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 800
+      },
+      "apcViewportField": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "apc": {
+        "protobufBytes": 179181,
+        "ms": 25,
+        "decodeAndRenderMs": 13,
+        "nodes": 2299,
+        "onScreenNodes": 220,
+        "actionable": 310,
+        "actionableOnScreen": 25,
+        "nonSemanticClickable": 27,
+        "nonSemanticOnScreen": 1,
+        "weakContainersSkipped": 32,
+        "clickableNotInAxActionable": 27,
+        "viewportTokens": 216,
+        "wholeTokens": 3142
+      },
+      "ax": {
+        "bytes": 1316640,
+        "ms": 50,
+        "nodes": 3570,
+        "actionable": 283,
+        "viewportTokens": 625,
+        "wholeTokens": 4747,
+        "wholeTokensNoText": 2872,
+        "domSnapshotBytes": 0
+      },
+      "apcViewportSample": "[e100] link \"Homepage\"\n[e108] field\n[e148] field\n[e185] field\n[e237] field\n[e281] link \"Pricing\"\n[e317] link \"microsoft\"\n[e321] link \"playwright\"\n[e331] link \"Code\"\n[e338] link \"Issues 36 ( 36 )\"\n[e353] link \"Pull requests 20 ( 20 )\"\n[e367] link \"Actions\"\n[e374] link \"Security and quality\"\n[e397] button \"playwright Public Notifications Fork 7.1k ( 7.1k ) Star 102k ( 102k ) main 265 Branches 171 Tags Go to file Code Latest commit Pavel Feldman ( pavelfeldman ) t…\"\n[e410] link \"playwright\"\n[e455] field \"main branch\"\n[e465] link \"265 Branches\"\n[e77] link \"171 Tags\"\n[e505] link\n[e507] link \"commits by pavelfeldman\"\n[e515] link \"test(webkit): document missing cookie header with a route registered (\"\n[e519] field \"Open commit details\"\n[e522] field \"failure\"\n[e561] link \".azure-pipelines, (Directory)\"\n[e565] link \"devops: update pipelines checkout (#43882)\"",
+      "axViewportSample": "[e86] link \"Skip to content\"\nbanner:\n  ## Navigation Menu\n  [e100] link \"Homepage\"\n  navigation \"Global\":\n    list:\n      [e108] button \"Products\" (collapsed)\n      [e148] button \"Developers\" (collapsed)\n      [e185] button \"Businesses\" (collapsed)\n      [e237] button \"Resources\" (collapsed)\n      [e281] link \"Pricing\"\n  [e285] button \"Search or jump to, type / to search\" (collapsed)\n  [e302] button \"Appearance settings\"\nmain:\n  navigation \"Breadcrumbs\":\n    list:\n      [e317] link \"microsoft\"\n      [e321] link \"playwright\"\n  ## Repository navigation\n  navigation \"Repository\":\n    list:\n      [e331] link \"Code\"\n      [e338] link \"Issues (36)\"\n      [e353] link \"Pull requests (20)\"\n      [e367] link \"Actions\"\n      [e374] link \"Security and quality\"\n  image \"microsoft\"\n  [e410] link \"playwright\"\n  Public\n  [e455] button \"main branch\" (collapsed)"
+    },
+    "https://en.wikipedia.org/wiki/Chromium_(web_browser)": {
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 800
+      },
+      "apcViewportField": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "apc": {
+        "protobufBytes": 792338,
+        "ms": 77,
+        "decodeAndRenderMs": 29,
+        "nodes": 10515,
+        "onScreenNodes": 160,
+        "actionable": 2284,
+        "actionableOnScreen": 31,
+        "nonSemanticClickable": 15,
+        "nonSemanticOnScreen": 4,
+        "weakContainersSkipped": 131,
+        "clickableNotInAxActionable": 1504,
+        "viewportTokens": 298,
+        "wholeTokens": 23559
+      },
+      "ax": {
+        "bytes": 2996923,
+        "ms": 90,
+        "nodes": 8021,
+        "actionable": 780,
+        "viewportTokens": 605,
+        "wholeTokens": 11036,
+        "wholeTokensNoText": 6481,
+        "domSnapshotBytes": 0
+      },
+      "apcViewportSample": "[e26] field \"Main menu\"\n[e100] button \"Main menu\"\n[e131] link\n[e25] field \"Search Wikipedia\"\n[e144] button\n## Contents\n[e176] field \"Hide Contents\"\n[e180] link \"(Top)\"\n[e184] link \"Licensing\"\n[e190] link \"Differences from Google Chrome\"\n[e194] field\n[e199] link \"Features\"\n[e205] link \"Branding and licensing\"\n[e211] link \"Development\"\n[e215] field\n[e220] link \"Contributors\"\n[e226] link \"Architecture\"\n## Chromium (web browser)\n[e342] link \"View the content page [ctrl-option-c]\"\n[e345] button\n[e347] link \"Discuss improvements to the content page [ctrl-option-t]\"\n[e350] button\nFrom Wikipedia, the free encyclopedia This article is about the chemical element. For other uses, see Chromium is a\n[e709] link \"Free and open-source\"\n[e711] link \"Web browser\"\nproject, primarily developed and maintained by\n[e714] link \"Google\"\n.\n[e718] link \"[ 3 ]\"\nIt is a widely used",
+      "axViewportSample": "Jump to content\nbanner:\n  navigation \"Site\":\n    [e26] button \"Main menu\"\n  [e131] link \"Wikipedia The Free Encyclopedia\"\n  search:\n    form:\n      [e25] searchbox \"Search Wikipedia\"\n      [e146] button \"Search\"\nnavigation \"Contents\":\n  ## Contents\n  [e176] button \"Hide Contents\"\n  list:\n    [e180] link \"(Top)\"\n    [e184] link \"Licensing\"\n    [e190] link \"Differences from Google Chrome\"\n    [e194] button \"Toggle Differences from Google Chrome subsection\" (expanded)\n    list:\n      [e199] link \"Features\"\n      [e205] link \"Branding and licensing\"\n    [e211] link \"Development\"\n    [e215] button \"Toggle Development subsection\" (expanded)\n    list:\n      [e220] link \"Contributors\"\n      [e226] link \"Architecture\"\n    [e248] button \"Toggle History subsection\" (expanded)\n    [e280] button \"Toggle Browsers based on Chromium subsection\" (expanded)\nmain:\n  # Chromium (web browser)\n  [e30] button \"51 languages\""
+    }
+  },
+  "version": "Chrome/158.0.8127.36",
+  "quit": {
+    "how": "quit"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "manifest": 2,
+  "name": "half-dome-agent",
+  "title": "Half Dome Agent",
+  "description": "Ask an agent from the command bar: it does the task in that tab while a chat panel shows each step, and asks before it buys anything. Also shows Keenable search results as you type.",
+  "version": "0.2.0",
+  "icon": "sparkles",
+  "main": "dist/index.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onOmnibox:agent",
+    "onCommand:open-agent-panel",
+    "onToolbar:agent"
+  ],
+  "permissions": {
+    "tabs": "read",
+    "network": "*"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "name": "open-agent-panel",
+        "title": "Open Agent Panel",
+        "icon": "sparkles",
+        "keywords": ["agent", "chat", "assistant", "sidebar"],
+        "panel": "agent"
+      }
+    ],
+    "toolbar": [
+      {
+        "id": "agent",
+        "title": "Agent",
+        "icon": "sparkles",
+        "tooltip": "Open Agent Panel",
+        "command": "open-agent-panel"
+      }
+    ],
+    "panels": [
+      {
+        "id": "agent",
+        "title": "Agent",
+        "icon": "sparkles",
+        "mode": "sidecar",
+        "file": "dist/panel.html",
+        "retainContext": true
+      }
+    ],
+    "omnibox": [
+      {
+        "id": "agent",
+        "title": "Half Dome Agent",
+        "global": true
+      }
+    ],
+    "hooks": ["tab.navigated"]
+  }
+}

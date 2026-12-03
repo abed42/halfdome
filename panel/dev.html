@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent panel · dev harness</title>
+<link rel="stylesheet" href="panel.css">
+<style>
+html, body { margin: 0; height: 100%; }
+body.dev { background: #e9e9ec; font: 13px -apple-system, system-ui, sans-serif; }
+body.dev .hd-panel { left: auto; right: auto; top: 16px; bottom: 16px; left: 16px; width: 380px; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 20px 50px -20px rgba(0,0,0,.35); }
+#dev { position: fixed; left: 416px; top: 16px; display: none; flex-direction: column; gap: 6px; padding: 0 16px; max-width: 320px; color: #333; }
+body.dev #dev { display: flex; }
+#dev button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(0,0,0,.15); background: #fff; text-align: left; }
+#dev button:hover { background: #f4f4f6; }
+#dev pre { margin: 8px 0 0; padding: 8px; max-height: 260px; overflow: auto; border-radius: 8px; background: #fff; font: 11px ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+@media (prefers-color-scheme: dark) { body.dev { background: #111; } #dev { color: #ddd; } #dev button, #dev pre { background: #222; color: #ddd; border-color: #333; } }
+</style>
+<script>
+(() => {
+  const RUNNER = "http://runner.halfdome.test";
+  window.HALFDOME = { runner: RUNNER, token: "dev-token" };
+  const params = new URLSearchParams(location.search);
+  const T0 = Date.now();
+  const SKROUTZ = "www.skroutz.gr";
+  const PROMPT = "Buy white Nike Air Force 1 '07 in size 42 on Skroutz from the cheapest seller";
+  const APPROVAL = {
+    label: "Ολοκλήρωση παραγγελίας",
+    url: "https://www.skroutz.gr/cart/checkout",
+    details: ["[e2214] text \"Nike Air Force 1 '07 Λευκά · EU 42\"", "Escape Sport · Μεταφορικά 0,00 €", "Σύνολο 132,20 €"],
+  };
+  const ANSWER = "Ordered: Nike Air Force 1 '07 in white, EU 42, from Escape Sport for **132,20 €** with free shipping. Skroutz says it arrives in 2–4 working days.";
+  const sources = new Set();
+  const timers = [];
+  const log = [];
+  let seq = 0;
+  let fake = { tasks: [], credits: { freeLeft: 2, purchased: 0, total: 2 } };
+
+  const step = (tool, label, ms, extra = {}) => ({ kind: "step", id: `s${++seq}`, tool, label, host: SKROUTZ, status: "done", startedAt: T0, ms, ...extra });
+  const text = (value) => ({ kind: "text", text: value });
+  const clone = (value) => JSON.parse(JSON.stringify(value));
+
+  function mainItems() {
+    return [
+      text("I'll search Skroutz for the white Air Force 1 '07 and pick the cheapest seller that has size 42."),
+      step("go", "Opening skroutz.gr", 1840),
+      step("click", "Opening “Nike Air Force 1 '07 Ανδρικά Sneakers Λευκά”", 1550),
+      step("find", "Looking for size 42", 230),
+      step("click", "Choosing size 42", 1230),
+      text("Escape Sport has size 42 for **132,20 €**, the lowest price, with free returns."),
+      step("click", "Choosing Escape Sport · 132,20 €", 1040),
+      step("click", "Adding to cart", 1040),
+      step("go", "Opening the cart", 1200, { tool: "go" }),
+      step("find", "Checking the total", 270),
+      step("click", "Going to checkout", 1130),
+    ];
+  }
+
+  function earlierTasks() {
+    return [
+      {
+        id: "t1", prompt: "Find the cheapest AirPods Pro 2 on Skroutz", status: "done", startedAt: T0 - 52 * 60e3, endedAt: T0 - 51 * 60e3,
+        tab: { url: "https://www.skroutz.gr/", title: "Skroutz", host: SKROUTZ },
+        items: [step("go", "Opening skroutz.gr", 1500), step("find", "Looking for “AirPods Pro 2”", 300)],
+        answer: "The cheapest AirPods Pro 2 are **189,00 €** at Kotsovolos.", summary: { seconds: 41, toolCalls: 12, costUsd: 0.14 },
+      },
+      {
+        id: "t2", prompt: "Check if Public has the Kindle Paperwhite in stock", status: "stopped", startedAt: T0 - 21 * 60e3, endedAt: T0 - 20.8 * 60e3,
+        tab: { url: "https://www.public.gr/", title: "Public", host: "www.public.gr" },
+        items: [step("go", "Opening public.gr", 1300, { host: "www.public.gr" })], summary: { seconds: 12, toolCalls: 3, costUsd: 0.03 },
+      },
+    ];
+  }
+
+  function mainTask(overrides) {
+    return { id: "t3", prompt: PROMPT, status: "working", startedAt: T0 - 24e3, tab: { url: "https://www.skroutz.gr/", title: "Skroutz", host: SKROUTZ }, items: mainItems(), ...overrides };
+  }
+
+  const STATES = {
+    empty: () => ({ tasks: [], credits: { freeLeft: 3, purchased: 0, total: 3 } }),
+    working: () => {
+      const items = mainItems().slice(0, 8);
+      items[7].status = "running";
+      delete items[7].ms;
+      return { tasks: [...earlierTasks(), mainTask({ items })], credits: { freeLeft: 2, purchased: 0, total: 2 } };
+    },
+    approval: () => ({ tasks: [...earlierTasks(), mainTask({ status: "needs-approval", approval: APPROVAL })], credits: { freeLeft: 2, purchased: 0, total: 2 } }),
+    done: () => ({
+      tasks: [...earlierTasks(), mainTask({ status: "done", endedAt: T0 + 5e3, items: [...mainItems(), step("click", "Placing the order", 1300)], answer: ANSWER, summary: { seconds: 29, toolCalls: 10, costUsd: 0.1027, inputTokens: 149584, outputTokens: 789 } })],
+      credits: { freeLeft: 2, purchased: 0, total: 2 },
+    }),
+    failed: () => {
+      const items = mainItems().slice(0, 7);
+      items.push(step("click", "Adding to cart", 6000, { status: "failed" }));
+      return {
+        tasks: [...earlierTasks(), mainTask({ status: "failed", endedAt: T0 - 6e3, items, error: "Skroutz showed a bot check after “Add to cart”, so I stopped. Nothing is in the cart.", summary: { seconds: 18, toolCalls: 7, costUsd: 0.06 } })],
+        credits: { freeLeft: 2, purchased: 0, total: 2 },
+      };
+    },
+    credits: () => {
+      const done = STATES.done().tasks;
+      return {
+        tasks: [...done, { id: "t4", prompt: "Find a 27-inch 4K monitor under 300 € and add it to the cart", status: "needs-credits", startedAt: T0 - 2e3, tab: { url: "https://www.skroutz.gr/", title: "Skroutz", host: SKROUTZ }, items: [] }],
+        credits: { freeLeft: 0, purchased: 0, total: 0 },
+      };
+    },
+  };
+
+  function emit(type, data) {
+    for (const source of sources) if (source.readyState === 1) source.dispatchEvent(new MessageEvent(type, { data: JSON.stringify(data) }));
+  }
+
+  function emitTask(task) {
+    emit("task", clone(task));
+  }
+
+  function clearTimers() {
+    while (timers.length) clearTimeout(timers.pop());
+  }
+
+  function later(ms, fn) {
+    timers.push(setTimeout(fn, ms));
+  }
+
+  class FakeEventSource extends EventTarget {
+    static CONNECTING = 0;
+    static OPEN = 1;
+    static CLOSED = 2;
+    constructor(url) {
+      super();
+      this.url = url;
+      this.readyState = 0;
+      sources.add(this);
+      setTimeout(() => {
+        if (this.readyState === 2) return;
+        this.readyState = 1;
+        this.dispatchEvent(new Event("open"));
+        this.dispatchEvent(new MessageEvent("snapshot", { data: JSON.stringify(clone({ tasks: fake.tasks.slice(-20), credits: fake.credits })) }));
+      }, 20);
+    }
+    close() {
+      this.readyState = 2;
+      sources.delete(this);
+    }
+  }
+  window.EventSource = FakeEventSource;
+
+  function setState(name) {
+    clearTimers();
+    fake = clone((STATES[name] || STATES.working)());
+    for (const source of sources) source.dispatchEvent(new MessageEvent("snapshot", { data: JSON.stringify(clone({ tasks: fake.tasks, credits: fake.credits })) }));
+  }
+
+  function play(task, script, done) {
+    let at = 0;
+    for (const [delay, change] of script) {
+      at += delay;
+      later(at, () => {
+        change(task);
+        emitTask(task);
+      });
+    }
+    if (done) later(at + 10, done);
+  }
+
+  function runSteps(task, steps, finish) {
+    const script = [];
+    for (const item of steps) {
+      if (item.kind === "text") {
+        script.push([700, (t) => t.items.push(clone(item))]);
+        continue;
+      }
+      script.push([500, (t) => {
+        t.status = "working";
+        t.items.push({ ...clone(item), status: "running", ms: undefined });
+      }]);
+      script.push([Math.min(1600, Math.max(600, item.ms || 900)), (t) => {
+        const last = t.items[t.items.length - 1];
+        last.status = item.status === "failed" ? "failed" : "done";
+        last.ms = item.ms;
+      }]);
+    }
+    script.push([700, finish]);
+    play(task, script);
+  }
+
+  function replay() {
+    clearTimers();
+    fake = { tasks: earlierTasks(), credits: { freeLeft: 2, purchased: 0, total: 2 } };
+    for (const source of sources) source.dispatchEvent(new MessageEvent("snapshot", { data: JSON.stringify(clone(fake)) }));
+    const task = { id: `t${Date.now()}`, prompt: PROMPT, status: "starting", startedAt: Date.now(), tab: { url: "https://www.skroutz.gr/", title: "Skroutz", host: SKROUTZ }, items: [] };
+    later(600, () => {
+      fake.tasks.push(task);
+      emitTask(task);
+      runSteps(task, mainItems(), (t) => {
+        t.status = "needs-approval";
+        t.approval = APPROVAL;
+      });
+    });
+  }
+
+  function findTask(id) {
+    return fake.tasks.find((task) => task.id === id);
+  }
+
+  function genericSteps(prompt) {
+    return [
+      text("On it. I'll do this in the current tab."),
+      step("search", `Searching the web for “${prompt.slice(0, 40)}”`, 900, { host: undefined }),
+      step("go", "Opening skroutz.gr", 1200),
+      step("look", "Reading the page", 400),
+      step("scroll", "Scrolling", 300),
+    ];
+  }
+
+  function startGeneric(task) {
+    runSteps(task, genericSteps(task.prompt), (t) => {
+      t.status = "done";
+      t.endedAt = Date.now();
+      t.answer = "Here's what I found: the **Dell S2722QC** is 279 € at Plaisio, the lowest price for a 27-inch 4K screen today.";
+      t.summary = { seconds: (t.endedAt - t.startedAt) / 1000, toolCalls: 4, costUsd: 0.04 };
+    });
+  }
+
+  async function route(path, body) {
+    let match;
+    if ((match = path.match(/^\/tasks\/([^/]+)\/approval$/))) {
+      const task = findTask(decodeURIComponent(match[1]));
+      if (!task) return [404, { error: "no such task" }];
+      task.approval = undefined;
+      task.status = "working";
+      if (body.approve) {
+        play(task, [
+          [300, (t) => t.items.push({ kind: "step", id: `s${++seq}`, tool: "click", label: "Placing the order", host: SKROUTZ, status: "running" })],
+          [1500, (t) => {
+            t.items[t.items.length - 1].status = "done";
+            t.status = "done";
+            t.endedAt = Date.now();
+            t.answer = ANSWER;
+            t.summary = { seconds: 29, toolCalls: 10, costUsd: 0.1027 };
+          }],
+        ]);
+      } else {
+        play(task, [[900, (t) => {
+          t.status = "done";
+          t.endedAt = Date.now();
+          t.answer = "Okay, I didn't place the order. The pair is still in your cart for **132,20 €**.";
+          t.summary = { seconds: 27, toolCalls: 9, costUsd: 0.09 };
+        }]]);
+      }
+      later(10, () => emitTask(task));
+      return [200, { ok: true }];
+    }
+    if ((match = path.match(/^\/tasks\/([^/]+)\/stop$/))) {
+      const task = findTask(decodeURIComponent(match[1]));
+      if (!task) return [404, { error: "no such task" }];
+      clearTimers();
+      later(400, () => {
+        for (const item of task.items) if (item.status === "running") item.status = "done";
+        task.status = "stopped";
+        task.approval = undefined;
+        task.endedAt = Date.now();
+        emitTask(task);
+      });
+      return [200, { ok: true }];
+    }
+    if (path === "/tasks") {
+      const task = { id: `t${Date.now()}`, prompt: String(body.task || ""), status: "starting", startedAt: Date.now(), tab: { url: "https://www.skroutz.gr/", title: "Skroutz", host: SKROUTZ }, items: [] };
+      fake.tasks.push(task);
+      if (fake.credits.total <= 0) {
+        task.status = "needs-credits";
+        later(150, () => emitTask(task));
+      } else {
+        fake.credits.freeLeft = Math.max(0, fake.credits.freeLeft - 1);
+        fake.credits.total = Math.max(0, fake.credits.total - 1);
+        later(150, () => {
+          emitTask(task);
+          emit("credits", fake.credits);
+          startGeneric(task);
+        });
+      }
+      return [200, { id: task.id }];
+    }
+    if (path === "/credits/checkout") {
+      later(2500, () => {
+        fake.credits = { freeLeft: 0, purchased: 100, total: 99 };
+        emit("credits", fake.credits);
+        const waiting = fake.tasks.find((task) => task.status === "needs-credits");
+        if (waiting) {
+          waiting.status = "working";
+          emitTask(waiting);
+          startGeneric(waiting);
+        }
+      });
+      return [200, { url: "https://checkout.creem.io/test/fake" }];
+    }
+    return [404, { error: "unknown route" }];
+  }
+
+  const realFetch = window.fetch.bind(window);
+  window.fetch = async (input, init = {}) => {
+    const url = String(input instanceof Request ? input.url : input);
+    if (!url.startsWith(RUNNER)) return realFetch(input, init);
+    const path = url.slice(RUNNER.length);
+    const body = init.body ? JSON.parse(init.body) : {};
+    const headers = new Headers(init.headers || {});
+    log.unshift(`${init.method || "GET"} ${path} token=${headers.get("X-Halfdome-Token") ? "yes" : "no"} ${JSON.stringify(body)}`);
+    const pre = document.getElementById("dev-log");
+    if (pre) pre.textContent = log.slice(0, 30).join("\n");
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    const [status, data] = await route(path, body);
+    return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
+  };
+
+  function hostTokens(scheme) {
+    document.getElementById("ardia-theme")?.remove();
+    if (!scheme) return;
+    const style = document.createElement("style");
+    style.id = "ardia-theme";
+    style.textContent = scheme === "dark"
+      ? ":root { color-scheme: dark; --ardia-background: #1f1f22; --ardia-text: #f4f4f6; --ardia-text-secondary: rgba(235, 235, 245, 0.62); --ardia-text-tertiary: rgba(235, 235, 245, 0.36); }"
+      : ":root { color-scheme: light; --ardia-background: #ffffff; --ardia-text: #1c1c1e; --ardia-text-secondary: rgba(60, 60, 67, 0.66); --ardia-text-tertiary: rgba(60, 60, 67, 0.4); }";
+    document.head.prepend(style);
+  }
+
+  window.HALFDOME_DEV = { setState, replay, hostTokens, emit };
+  const initial = params.get("state") || "working";
+  if (initial === "replay") fake = { tasks: [], credits: { freeLeft: 2, purchased: 0, total: 2 } };
+  else fake = clone((STATES[initial] || STATES.working)());
+  if (params.get("tokens")) hostTokens(params.get("tokens"));
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!params.has("shot")) document.body.classList.add("dev");
+    if (initial === "replay") replay();
+    if (params.get("open") === "earlier") setTimeout(() => document.querySelector(".hd-earlier-toggle")?.click(), 120);
+  });
+})();
+</script>
+</head>
+<body>
+<div id="dev">
+  <strong>Fake runner</strong>
+  <button type="button" onclick="HALFDOME_DEV.replay()">▶ Replay the Skroutz run</button>
+  <button type="button" onclick="HALFDOME_DEV.setState('working')">Working</button>
+  <button type="button" onclick="HALFDOME_DEV.setState('approval')">Needs approval</button>
+  <button type="button" onclick="HALFDOME_DEV.setState('credits')">Needs credits</button>
+  <button type="button" onclick="HALFDOME_DEV.setState('done')">Done</button>
+  <button type="button" onclick="HALFDOME_DEV.setState('failed')">Failed</button>
+  <button type="button" onclick="HALFDOME_DEV.setState('empty')">Empty</button>
+  <button type="button" onclick="HALFDOME_DEV.hostTokens('dark')">Dark mode (Half Dome tokens)</button>
+  <button type="button" onclick="HALFDOME_DEV.hostTokens('light')">Light mode (Half Dome tokens)</button>
+  <button type="button" onclick="HALFDOME_DEV.hostTokens(null)">System colours (no tokens)</button>
+  <pre id="dev-log">POSTs appear here</pre>
+</div>
+<script src="panel.js"></script>
+</body>
+</html>

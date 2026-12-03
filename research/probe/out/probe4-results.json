@@ -1,0 +1,120 @@
+{
+  "r0_baseline": {
+    "steps": 114,
+    "rendererTaskMs": 50,
+    "scriptMs": 13,
+    "layoutMs": 13,
+    "styleMs": 1,
+    "events": {}
+  },
+  "r0_axEnabledAfterFullTree": {
+    "steps": 99,
+    "rendererTaskMs": 201,
+    "scriptMs": 19,
+    "layoutMs": 48,
+    "styleMs": 6,
+    "events": {}
+  },
+  "r0_axSubscribedLazyWalk": {
+    "steps": 111,
+    "rendererTaskMs": 373,
+    "scriptMs": 23,
+    "layoutMs": 63,
+    "styleMs": 8,
+    "events": {
+      "Accessibility.nodesUpdated": {
+        "count": 111,
+        "bytes": 3772953
+      }
+    }
+  },
+  "r0_domMirrorGetDocument": {
+    "steps": 110,
+    "rendererTaskMs": 197,
+    "scriptMs": 28,
+    "layoutMs": 50,
+    "styleMs": 6,
+    "events": {
+      "DOM.childNodeRemoved": {
+        "count": 5500,
+        "bytes": 682267
+      },
+      "DOM.childNodeInserted": {
+        "count": 5500,
+        "bytes": 1353536
+      }
+    }
+  },
+  "r0_mutationObserverBinding": {
+    "steps": 111,
+    "rendererTaskMs": 244,
+    "scriptMs": 18,
+    "layoutMs": 66,
+    "styleMs": 7,
+    "events": {
+      "Runtime.bindingCalled": {
+        "count": 20,
+        "bytes": 3060
+      }
+    }
+  },
+  "r1_baseline": {
+    "steps": 111,
+    "rendererTaskMs": 260,
+    "scriptMs": 15,
+    "layoutMs": 74,
+    "styleMs": 8,
+    "events": {}
+  },
+  "r1_axEnabledAfterFullTree": {
+    "steps": 102,
+    "rendererTaskMs": 223,
+    "scriptMs": 24,
+    "layoutMs": 53,
+    "styleMs": 6,
+    "events": {}
+  },
+  "r1_axSubscribedLazyWalk": {
+    "steps": 115,
+    "rendererTaskMs": 327,
+    "scriptMs": 22,
+    "layoutMs": 55,
+    "styleMs": 7,
+    "events": {
+      "Accessibility.nodesUpdated": {
+        "count": 115,
+        "bytes": 3908885
+      }
+    }
+  },
+  "r1_domMirrorGetDocument": {
+    "steps": 115,
+    "rendererTaskMs": 193,
+    "scriptMs": 28,
+    "layoutMs": 47,
+    "styleMs": 6,
+    "events": {
+      "DOM.childNodeRemoved": {
+        "count": 5750,
+        "bytes": 713298
+      },
+      "DOM.childNodeInserted": {
+        "count": 5750,
+        "bytes": 1415067
+      }
+    }
+  },
+  "r1_mutationObserverBinding": {
+    "steps": 116,
+    "rendererTaskMs": 227,
+    "scriptMs": 18,
+    "layoutMs": 58,
+    "styleMs": 6,
+    "events": {
+      "Runtime.bindingCalled": {
+        "count": 20,
+        "bytes": 3060
+      }
+    }
+  }
+}
