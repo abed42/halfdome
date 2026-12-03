@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half Dome: every tab can be an agent</title>
+<meta name="description" content="Half Dome is a browser where every tab can be an agent. Ask in the command bar and the tab does the task: it reads the web with Keenable, clicks for you, and asks before it buys.">
+<meta name="theme-color" content="#3048f5">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Half Dome: every tab can be an agent">
+<meta property="og:description" content="Ask Half Dome to do something, and the tab does it: it reads the web with Keenable, clicks for you, and asks before it buys.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f07c7c'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 6c.5 4.6 2.4 7.5 10 10-7.6 2.5-9.5 5.4-10 10-.5-4.6-2.4-7.5-10-10 7.6-2.5 9.5-5.4 10-10z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root {
+  --blue: #2563eb;
+  --volt: #2f45f5;
+  --hero: #2233ee;
+  --volt-deep: #1f2fc4;
+  --navy: #1e3a8a;
+  --coral: #f07c7c;
+  --cream: #f7eef0;
+  --ink: #1c1c1e;
+  --ink-2: #46464c;
+  --ink-3: #6c6c74;
+  --dark: #2a2a2e;
+  --line: rgba(28, 28, 30, 0.08);
+  --display: "Avenir Next", Avenir, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --text: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 -.03 1 0 0 0 -.03 1 0 0 0 -.03 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --wave-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10' width='24' height='10'%3E%3Cpath d='M0 0H24V2C18 2 18 9 12 9S6 2 0 2Z'/%3E%3C/svg%3E");
+  --wave-t: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10' width='24' height='10'%3E%3Cpath d='M0 10H24V8C18 8 18 1 12 1S6 8 0 8Z'/%3E%3C/svg%3E");
+  --sq-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 6' width='16' height='6'%3E%3Cpath d='M0 3Q4 0 8 3T16 3' fill='none' stroke='%231c1c1e' stroke-opacity='.3' stroke-width='1.2'/%3E%3C/svg%3E");
+  --sq-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 6' width='16' height='6'%3E%3Cpath d='M0 3Q4 0 8 3T16 3' fill='none' stroke='%23ffffff' stroke-opacity='.5' stroke-width='1.2'/%3E%3C/svg%3E");
+  --sq-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 6' width='16' height='6'%3E%3Cpath d='M0 3Q4 0 8 3T16 3' fill='none' stroke='%232f45f5' stroke-opacity='.7' stroke-width='1.3'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: #fff; color: var(--ink);
+  font: 17px/1.55 var(--text);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+h1, h2, h3, h4, p, ul, ol, figure, pre { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+svg.i { display: block; flex: none; width: 1em; height: 1em; }
+:focus-visible { outline: 3px solid #ffb3ab; outline-offset: 3px; }
+.wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+.nw { white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: #fff; color: var(--volt); font-weight: 650; text-decoration: none; }
+.skip:focus { top: 12px; }
+section[id] { scroll-margin-top: 12px; }
+
+.grain { --bg: var(--hero); background-color: var(--bg); background-image: var(--grain); background-size: 200px 200px; background-blend-mode: overlay; color: #fff; }
+.grain.navy { --bg: var(--navy); }
+.cream { background-color: var(--cream); }
+.wb, .wt { position: relative; z-index: 2; }
+.wb {
+  margin-bottom: -10px;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat, var(--wave-b) left bottom / 24px 10px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat, var(--wave-b) left bottom / 24px 10px repeat-x;
+}
+.wt {
+  margin-top: -10px;
+  -webkit-mask: var(--wave-t) left top / 24px 10px repeat-x, linear-gradient(#000 0 0) bottom / 100% calc(100% - 9px) no-repeat;
+  mask: var(--wave-t) left top / 24px 10px repeat-x, linear-gradient(#000 0 0) bottom / 100% calc(100% - 9px) no-repeat;
+}
+.wt.wb {
+  margin-block: -10px;
+  -webkit-mask: var(--wave-t) left top / 24px 10px repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - 18px) no-repeat, var(--wave-b) left bottom / 24px 10px repeat-x;
+  mask: var(--wave-t) left top / 24px 10px repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - 18px) no-repeat, var(--wave-b) left bottom / 24px 10px repeat-x;
+}
+.squiggle { display: block; height: 6px; background: var(--sq-blue) left center / 16px 6px repeat-x; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  height: 52px; padding: 0 24px; border: 0; border-radius: 12px;
+  font: 650 16px/1 var(--text); letter-spacing: -0.01em;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn .i { width: 17px; height: 17px; }
+.btn-white { background: #fff; color: var(--volt); box-shadow: 0 1px 2px rgba(8, 14, 90, 0.2), 0 10px 24px rgba(8, 14, 90, 0.2); }
+.btn-white:hover { background: #f4f5ff; }
+.btn-deep { background: var(--volt-deep); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.btn-deep:hover { background: #1a27ad; }
+.btn-dark { background: var(--dark); color: #fff; }
+.btn-dark:hover { background: #111113; }
+.btn-sm { height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14.5px; }
+
+.hero { padding-bottom: 104px; overflow: hidden; }
+.nav { display: flex; align-items: center; gap: 40px; min-height: 76px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 700 21px/1 var(--display); letter-spacing: -0.02em; color: inherit; text-decoration: none; }
+.dot { flex: none; width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, var(--coral) 10%, #b98cf0 55%, var(--blue) 95%); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.92); }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { display: block; padding: 9px 0; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; opacity: 0.92; }
+.nav-links a:hover { opacity: 1; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.nav .btn { margin-left: auto; }
+
+.announce {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 14px;
+  min-height: 58px; padding: 13px 24px 15px;
+  background: var(--navy); color: #fff; text-decoration: none; text-align: center;
+  font: 700 17px/1.3 var(--display); letter-spacing: -0.005em;
+  -webkit-mask: var(--wave-t) left top / 16px 7px repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - 12px) no-repeat, var(--wave-b) left bottom / 16px 7px repeat-x;
+  mask: var(--wave-t) left top / 16px 7px repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - 12px) no-repeat, var(--wave-b) left bottom / 16px 7px repeat-x;
+}
+.announce:hover .announce-text { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+.announce-tile { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #fff; transform: rotate(9deg); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22); }
+.announce-tile::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, var(--coral), var(--blue)); }
+
+.hero-copy { position: relative; padding-top: 78px; text-align: center; }
+.hero h1 {
+  max-width: 13ch; margin: 0 auto;
+  font: 700 clamp(3.3rem, 1.1rem + 6.9vw, 7rem)/0.92 var(--display);
+  letter-spacing: -0.035em; text-wrap: balance;
+}
+.lede { max-width: 33em; margin: 28px auto 0; font-size: clamp(1.1rem, 1rem + 0.45vw, 1.34rem); line-height: 1.5; color: rgba(255, 255, 255, 0.88); text-wrap: pretty; }
+.cta-row { position: relative; display: inline-block; margin-top: 38px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.stamp { position: absolute; left: calc(100% + 30px); top: 50%; display: block; width: 112px; height: 112px; margin-top: -56px; color: #fff; }
+.stamp svg { display: block; width: 100%; height: 100%; animation: spin 26s linear infinite; }
+.stamp-text { font: 700 9.6px var(--mono); fill: currentColor; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero-top { position: relative; }
+.more { position: absolute; right: 0; bottom: 8px; display: grid; justify-items: center; gap: 12px; font: 600 11px/1.5 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; text-align: center; text-decoration: none; color: rgba(255, 255, 255, 0.9); }
+.more svg { width: 12px; height: 70px; }
+
+.stage { position: relative; max-width: 1180px; margin: 76px auto 0; }
+.win {
+  display: grid; grid-template-columns: 224px minmax(0, 1fr) 344px; gap: 8px;
+  height: 624px; padding: 8px; border-radius: 20px;
+  text-align: left; color: var(--ink); font-size: 13.5px; line-height: 1.4;
+  background: linear-gradient(165deg, #f7a69e 0%, var(--coral) 52%, #eb6d78 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3), 0 2px 4px rgba(8, 14, 100, 0.16), 0 40px 90px rgba(8, 14, 100, 0.42);
+}
+.side { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 6px 2px 2px; color: rgba(72, 18, 26, 0.86); }
+.side-top { display: flex; align-items: center; justify-content: space-between; padding: 2px 6px 4px; }
+.lights { display: flex; gap: 7px; }
+.lights i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, 0.62); }
+.arrows { display: flex; gap: 10px; color: rgba(72, 18, 26, 0.5); }
+.arrows .i { width: 15px; height: 15px; }
+.url { display: flex; align-items: center; min-width: 0; height: 34px; padding: 0 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.36); font-weight: 600; color: rgba(60, 14, 22, 0.88); white-space: nowrap; overflow: hidden; }
+.pins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.pins span { display: grid; place-items: center; height: 40px; border-radius: 11px; background: rgba(255, 255, 255, 0.36); }
+.pins span::after { content: ""; width: 16px; height: 16px; border-radius: 5px; background: var(--c); }
+.pins span:nth-child(2)::after { border-radius: 50%; }
+.pins span:nth-child(4)::after { width: 18px; height: 12px; border-radius: 3px; }
+.space { margin-top: 8px; padding: 0 9px; font-size: 12px; font-weight: 700; color: rgba(72, 18, 26, 0.55); }
+.tabs { display: grid; gap: 2px; }
+.tab { display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 9px; border-radius: 10px; font-weight: 560; white-space: nowrap; overflow: hidden; }
+.tab-name { overflow: hidden; text-overflow: ellipsis; }
+.fav { flex: none; width: 16px; height: 16px; border-radius: 5px; background: var(--c); }
+.tab.on { background: rgba(255, 255, 255, 0.92); color: var(--ink); box-shadow: 0 1px 2px rgba(90, 20, 30, 0.14); }
+.mark { margin-left: auto; color: var(--volt); font-size: 13px; }
+.tab .i { width: 16px; height: 16px; color: rgba(72, 18, 26, 0.7); }
+.tab.nested { padding-left: 34px; }
+.newtab { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 9px; color: rgba(72, 18, 26, 0.6); font-weight: 560; }
+.newtab b { width: 16px; font-size: 18px; font-weight: 500; text-align: center; }
+.spaces { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: auto; padding: 6px; }
+.spaces i { width: 6px; height: 6px; border-radius: 50%; background: rgba(72, 18, 26, 0.28); }
+.spaces i.on { background: rgba(72, 18, 26, 0.75); }
+
+.page { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: 12px; background: #fff; overflow: hidden; box-shadow: 0 1px 3px rgba(90, 20, 30, 0.16); }
+.pg-bar { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.pg-logo { display: flex; align-items: center; gap: 8px; }
+.pg-logo::before { content: ""; width: 22px; height: 22px; border-radius: 7px; background: var(--ink); }
+.pg-logo i { width: 54px; height: 10px; border-radius: 5px; background: #e3e5ed; }
+.pg-search { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; height: 32px; padding: 0 12px; border-radius: 999px; background: #f2f3f7; color: var(--ink-3); font-size: 12.5px; white-space: nowrap; overflow: hidden; }
+.pg-search .i { width: 13px; height: 13px; }
+.pg-cart { position: relative; color: var(--ink-2); }
+.pg-cart .i { width: 20px; height: 20px; }
+.pg-cart b { position: absolute; top: -6px; right: -8px; display: grid; place-items: center; min-width: 16px; height: 16px; border-radius: 8px; background: var(--coral); color: #fff; font-size: 10px; }
+.pg-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 22px; min-height: 0; padding: 20px; }
+.pg-gallery { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; min-height: 0; }
+.pg-img { display: flex; align-items: center; justify-content: center; min-height: 0; border-radius: 14px; background: radial-gradient(120% 90% at 30% 20%, #fff 0%, #f7f1f5 45%, #e7ebf8 100%); overflow: hidden; }
+.pg-img svg { flex: none; width: 86%; height: auto; aspect-ratio: 240 / 112; }
+.pg-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.pg-thumbs span { aspect-ratio: 1; border-radius: 9px; background: #f3f4f8; }
+.pg-thumbs span:first-child { box-shadow: inset 0 0 0 2px var(--ink); }
+.pg-info { position: relative; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.pg-crumb { width: 60%; height: 8px; border-radius: 4px; background: #eceef4; }
+.pg-title { font: 700 19px/1.2 var(--display); letter-spacing: -0.01em; color: var(--ink); }
+.pg-stars { display: flex; gap: 3px; }
+.pg-stars i { width: 10px; height: 10px; border-radius: 3px; background: #f4b544; }
+.pg-stars i:last-child { background: #ececf2; }
+.pg-price { font: 700 22px/1 var(--display); color: var(--ink); }
+.pg-label { margin-top: 4px; font-size: 11.5px; font-weight: 650; color: var(--ink-3); }
+.pg-sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.pg-sizes span { display: grid; place-items: center; height: 30px; border-radius: 8px; box-shadow: inset 0 0 0 1px #e1e3ea; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.pg-sizes .on { background: var(--ink); color: #fff; box-shadow: none; }
+.pg-add { position: relative; display: grid; place-items: center; height: 38px; margin-top: 4px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 650; }
+.pg-lines i { display: block; height: 8px; margin-top: 9px; border-radius: 4px; background: #eef0f5; }
+.pg-lines i:nth-child(2) { width: 82%; }
+.pg-lines i:nth-child(3) { width: 56%; }
+.cursor { position: absolute; right: 22px; top: 24px; display: flex; align-items: flex-start; gap: 2px; pointer-events: none; }
+.cursor svg { width: 18px; height: 18px; color: var(--volt); filter: drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 4px rgba(8, 14, 100, 0.3)); }
+.cursor span { margin-top: 14px; padding: 3px 8px; border-radius: 7px; background: var(--volt); color: #fff; font-size: 11px; font-weight: 700; box-shadow: 0 4px 10px rgba(8, 14, 100, 0.25); }
+
+.agent { display: flex; flex-direction: column; min-width: 0; border-radius: 12px; background: #fff; overflow: hidden; box-shadow: 0 1px 3px rgba(90, 20, 30, 0.16); }
+.ag-head { display: flex; align-items: center; gap: 9px; padding: 11px 14px; border-bottom: 1px solid var(--line); font-weight: 750; color: var(--ink); }
+.ag-badge { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; background: linear-gradient(135deg, var(--coral), var(--volt)); color: #fff; }
+.ag-badge .i { width: 13px; height: 13px; }
+.ag-chip { margin-left: auto; padding: 3px 9px; border-radius: 999px; background: #f1f2f7; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
+.ag-x { color: #a2a3ab; }
+.ag-x .i { width: 13px; height: 13px; }
+.ag-body { flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 0; padding: 14px; }
+.ag-prompt { align-self: flex-end; max-width: 90%; padding: 10px 13px; border-radius: 16px 16px 5px 16px; background: var(--volt); color: #fff; font-weight: 550; }
+.ag-say { color: var(--ink-2); }
+.ag-steps { position: relative; display: grid; gap: 2px; }
+.ag-steps::before { content: ""; position: absolute; left: 11.25px; top: 15px; bottom: 15px; width: 1.5px; background: #e2e5ef; }
+.ag-steps li { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 31px; color: var(--ink-2); }
+.ag-ico { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #eef1ff; color: var(--volt); box-shadow: 0 0 0 3px #fff; }
+.ag-ico .i { width: 12px; height: 12px; }
+.ag-ok { color: #1f9d55; }
+.ag-ok .i { width: 14px; height: 14px; }
+.ag-steps .now { color: var(--ink); font-weight: 650; }
+.ag-steps .now .ag-ico { background: #fde7e7; color: #e05a5a; }
+.ag-steps .now .ag-ico::after { content: ""; position: absolute; width: 24px; height: 24px; border-radius: 50%; animation: ring 1.6s ease-out infinite; }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(240, 124, 124, 0.5); } 100% { box-shadow: 0 0 0 8px rgba(240, 124, 124, 0); } }
+.shimmer {
+  background: linear-gradient(90deg, var(--ink) 0%, var(--ink) 38%, #b7bccd 50%, var(--ink) 62%, var(--ink) 100%) 0 0 / 260% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 1.9s linear infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.ag-buy { margin-top: auto; padding: 12px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(240, 124, 124, 0.5), 0 10px 26px rgba(240, 124, 124, 0.18); }
+.ag-buy-title { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; font-weight: 750; color: var(--ink); }
+.ag-buy-title .i { width: 15px; height: 15px; color: var(--coral); }
+.ag-item { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px; border-radius: 11px; background: #f6f7fb; }
+.ag-thumb { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px; background: radial-gradient(circle at 35% 30%, #fff, #e6e9f4); }
+.ag-thumb svg { width: 32px; height: auto; }
+.ag-item b { display: block; font-weight: 650; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ag-item small { display: block; font-size: 11.5px; color: var(--ink-3); }
+.ag-total { font-weight: 750; color: var(--ink); white-space: nowrap; }
+.ag-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.ag-actions span { display: grid; place-items: center; height: 36px; border-radius: 10px; background: #f0f1f5; color: var(--ink); font-weight: 650; }
+.ag-actions .yes { background: var(--volt); color: #fff; }
+.ag-input { display: flex; align-items: center; justify-content: space-between; height: 38px; margin: 0 12px 12px; padding: 0 6px 0 14px; border-radius: 12px; background: #f4f5f9; color: var(--ink-3); }
+.ag-input b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #e3e5ee; color: #fff; }
+.ag-input .i { width: 13px; height: 13px; }
+
+.how { padding: 10px 0 136px; }
+.facts { padding: 34px 0 32px; }
+.marquee { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 56s linear infinite; }
+.marquee ul { display: flex; flex: none; }
+.marquee li { display: flex; align-items: center; gap: 34px; padding-right: 34px; font: 700 clamp(1.2rem, 1rem + 0.7vw, 1.6rem)/1.25 var(--display); letter-spacing: -0.01em; color: var(--volt); white-space: nowrap; }
+.marquee li::after { content: "✦"; font-size: 0.66em; color: var(--coral); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.facts .squiggle { width: min(1200px, calc(100% - 48px)); margin: 30px auto 0; }
+
+.head { max-width: 860px; margin: 0 auto 56px; text-align: center; }
+.rule { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; max-width: 440px; margin: 0 auto 24px; font: 650 12px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+.rule::before, .rule::after { content: ""; height: 6px; background: var(--sq-dark) left center / 16px 6px repeat-x; }
+.rule.light { color: rgba(255, 255, 255, 0.86); }
+.rule.light::before, .rule.light::after { background-image: var(--sq-light); }
+.rule.blue { color: var(--volt); }
+.rule.blue::before, .rule.blue::after { background-image: var(--sq-blue); }
+.h2 { font: 700 clamp(2.4rem, 1.5rem + 3vw, 4.1rem)/1.02 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
+.h2.blue { color: var(--volt); }
+.h2.dark { color: var(--dark); }
+.sub { max-width: 34em; margin: 20px auto 0; font-size: clamp(1.06rem, 1rem + 0.3vw, 1.25rem); color: var(--ink-3); text-wrap: pretty; }
+.sub code { padding: 2px 7px; border-radius: 7px; font: 0.88em var(--mono); white-space: nowrap; }
+
+.h2 .w { white-space: nowrap; }
+.h2 .w svg { display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.1em; vertical-align: -0.03em; }
+.h2 .w-blue { color: var(--volt); }
+.h2 .w-soft { color: #9a929c; }
+.h2 .w-coral { color: #e96a69; }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.how-card { display: flex; flex-direction: column; border-radius: 30px; background: #fff; overflow: hidden; box-shadow: 0 1px 2px rgba(90, 30, 40, 0.05), 0 16px 36px rgba(90, 30, 40, 0.07); }
+.how-cap { padding: 32px 30px 0; text-align: center; }
+.how-cap h3 { display: inline-flex; align-items: center; gap: 11px; font: 700 27px/1.1 var(--display); letter-spacing: -0.02em; color: var(--dark); }
+.num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--volt); color: #fff; font: 700 14px/1 var(--text); letter-spacing: 0; }
+.how-cap p { margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--ink-3); text-wrap: pretty; }
+.ill { flex: 1; display: flex; align-items: flex-end; justify-content: center; min-height: 214px; margin: 28px 14px 0; padding: 28px 20px 0; border-radius: 22px 22px 0 0; background: linear-gradient(170deg, #e8ecff 0%, #f5eef7 58%, #fde8e8 100%); }
+.mini { width: 100%; max-width: 300px; border-radius: 16px 16px 0 0; background: #fff; font-size: 13px; line-height: 1.4; text-align: left; box-shadow: 0 0 0 1px rgba(28, 28, 30, 0.05), 0 -4px 26px rgba(40, 50, 140, 0.1); }
+.mini-input { display: flex; align-items: center; gap: 9px; padding: 13px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; }
+.mini-input .i { width: 14px; height: 14px; color: var(--ink-3); }
+.mini-input span { overflow: hidden; text-overflow: ellipsis; }
+.mini-rows { display: grid; gap: 2px; padding: 6px 6px 14px; }
+.mini-row { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; color: var(--ink-2); }
+.mini-row.on { background: linear-gradient(90deg, rgba(47, 69, 245, 0.09), rgba(240, 124, 124, 0.14)); color: var(--ink); }
+.mini-row b { display: block; font-weight: 650; }
+.mini-row small { display: block; font-size: 11.5px; color: var(--ink-3); }
+.mini-row kbd { margin-left: auto; padding: 2px 7px; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1px rgba(28, 28, 30, 0.12); font: 600 12px/1.3 var(--text); color: var(--ink-2); }
+.mini-ico { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: #f2f3f7; color: var(--ink-3); }
+.mini-ico .i { width: 13px; height: 13px; }
+.mini-ico.agent { background: linear-gradient(135deg, var(--coral), var(--volt)); color: #fff; }
+.mini.log { padding: 14px 14px 18px; }
+.mini.log .ag-steps li { font-size: 13px; }
+.mini.approve { padding: 16px 16px 20px; }
+.approve-title { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 14px; font-weight: 750; color: var(--ink); }
+.approve-title .i { width: 15px; height: 15px; color: var(--coral); }
+.item { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; background: #f6f7fb; }
+.item b { display: block; font-weight: 650; }
+.item small { display: block; font-size: 12px; color: var(--ink-3); }
+.total { display: flex; justify-content: space-between; padding: 12px 4px 14px; color: var(--ink-2); }
+.total b { color: var(--ink); }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choice { display: grid; place-items: center; height: 36px; border-radius: 10px; background: #f0f1f5; font-size: 12.5px; font-weight: 650; }
+.choice.yes { background: var(--volt); color: #fff; }
+
+.bench-sec { padding: 130px 0 146px; background: #fff; }
+.race { max-width: 1040px; margin: 0 auto; scroll-margin-top: 24px; }
+.race-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #0b0d12; box-shadow: 0 0 0 1px rgba(28, 28, 30, 0.1), 0 2px 4px rgba(20, 24, 80, 0.08), 0 30px 70px rgba(47, 69, 245, 0.24); }
+.race-frame video { display: block; width: 100%; height: 100%; object-fit: contain; background: #0b0d12; }
+.race-play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: linear-gradient(rgba(11, 13, 18, 0.05), rgba(11, 13, 18, 0.42)); cursor: pointer; }
+.race-play[hidden] { display: none; }
+.race-play span { display: inline-flex; align-items: center; gap: 12px; height: 64px; padding: 0 30px 0 24px; border-radius: 999px; background: #fff; color: var(--volt); font: 700 19px/1 var(--display); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4); transition: transform 0.15s ease; }
+.race-play:hover span { transform: scale(1.04); }
+.race-play .i { width: 20px; height: 20px; }
+.race figcaption { margin-top: 16px; text-align: center; font-size: 14.5px; color: var(--ink-3); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 46px; }
+.stat { padding: 26px 24px 24px; border-radius: 26px; background: #f5f6fc; box-shadow: inset 0 0 0 1px rgba(47, 69, 245, 0.07); }
+.stat-big { font: 700 clamp(3rem, 2.1rem + 2.2vw, 4rem)/1 var(--display); letter-spacing: -0.035em; color: var(--volt); }
+.stat-what { margin-top: 6px; font: 700 18px/1.25 var(--display); letter-spacing: -0.01em; color: var(--dark); }
+.vs { display: grid; gap: 12px; margin-top: 22px; }
+.vs-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 10px; }
+.vs-row .track { grid-column: 1 / -1; height: 10px; }
+.earlier { margin-top: 88px; }
+.earlier .rule { margin-bottom: 14px; }
+.earlier-note { margin-bottom: 30px; text-align: center; font-size: 16px; color: var(--ink-3); }
+.bench-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 900px; margin-inline: auto; }
+.bench { padding: 32px 28px 30px; border-radius: 30px; background: #f5f6fc; box-shadow: inset 0 0 0 1px rgba(47, 69, 245, 0.07); }
+.bench h3 { font: 700 21px/1.22 var(--display); letter-spacing: -0.015em; color: var(--dark); text-wrap: balance; }
+.runs { margin-top: 6px; font: 600 11.5px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.take { display: inline-flex; margin-top: 16px; padding: 7px 13px; border-radius: 9px; background: var(--volt); color: #fff; font-size: 14px; font-weight: 700; }
+.take.even { background: #e6e8f1; color: var(--ink-2); }
+.metric { margin-top: 26px; }
+.metric-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.metric-head h4 { font-size: 15px; font-weight: 700; }
+.metric-head span { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+.bars { display: grid; gap: 7px; }
+.bar-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) 64px; align-items: center; gap: 12px; }
+.who { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+.track { display: block; height: 12px; }
+.bar { display: block; width: var(--w); min-width: 6px; height: 100%; border-radius: 999px; }
+.pw .bar { background: #d6d9e4; }
+.hd .bar { background: var(--volt); }
+.hd .who { color: var(--ink); font-weight: 650; }
+.val { text-align: right; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pw .val { color: var(--ink-3); font-weight: 500; }
+.fineprint { max-width: 780px; margin: 34px auto 0; text-align: center; font-size: 13.5px; line-height: 1.65; color: var(--ink-3); text-wrap: pretty; }
+.fineprint a { color: var(--ink-2); text-underline-offset: 3px; }
+
+.dev { padding: 140px 0 150px; }
+.dev .h2 { color: #fff; }
+.dev .sub { color: rgba(255, 255, 255, 0.78); }
+.dev .sub code { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.dev-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; align-items: center; }
+.code-stack { display: grid; gap: 16px; }
+.code { padding: 18px 22px 22px; border-radius: 22px; background: rgba(5, 12, 48, 0.42); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); color: #eef1fb; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; margin-bottom: 10px; font: 650 12px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.66); }
+.code pre { font: 14.5px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: break-word; }
+.code code::before { content: "$ "; color: rgba(255, 255, 255, 0.45); }
+.copy { border: 0; border-radius: 8px; padding: 9px 13px; background: #fff; color: var(--navy); font: 650 12.5px/1 var(--text); letter-spacing: 0; text-transform: none; cursor: pointer; transition: background-color 0.15s ease; }
+.copy:hover { background: #e9edff; }
+.agent-view { padding: 24px 24px 26px; border-radius: 26px; background: #fff; color: var(--ink); box-shadow: 0 30px 70px rgba(4, 10, 50, 0.35); }
+.agent-view figcaption { margin-bottom: 16px; font: 650 12px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+.call { display: inline-flex; margin-bottom: 8px; padding: 5px 11px; border-radius: 8px; background: #edf0ff; color: var(--volt); font: 650 13px/1.4 var(--mono); }
+.out { margin-bottom: 18px; padding: 14px 16px; border-radius: 14px; background: #f6f7fb; font: 13px/1.7 var(--mono); color: var(--ink-2); white-space: pre-wrap; overflow-wrap: break-word; }
+.out:last-of-type { margin-bottom: 0; }
+.agent-note { margin-top: 14px; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); }
+.out .id { color: var(--volt); }
+.out .add { color: #15803d; }
+.out .del { color: #b42318; }
+
+.pricing { padding: 140px 0 150px; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 900px; margin: 0 auto; }
+.plan { display: flex; flex-direction: column; padding: 36px 34px 34px; border-radius: 30px; background: #fff; box-shadow: 0 1px 2px rgba(90, 30, 40, 0.05), 0 16px 36px rgba(90, 30, 40, 0.07); }
+.plan h3 { font: 650 12.5px/1.3 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+.price { margin-top: 18px; font: 700 78px/1 var(--display); letter-spacing: -0.03em; color: var(--dark); }
+.price small { margin-left: 8px; font: 500 17px/1 var(--text); letter-spacing: 0; color: var(--ink-3); }
+.plan-desc { margin: 14px 0 30px; font-size: 17px; color: var(--ink-2); }
+.plan .btn { margin-top: auto; align-self: flex-start; }
+.plan.grain { background-color: var(--bg); color: #fff; box-shadow: 0 2px 6px rgba(8, 14, 100, 0.15), 0 30px 70px rgba(47, 69, 245, 0.3); }
+.plan.grain h3, .plan.grain .plan-desc, .plan.grain .price small { color: rgba(255, 255, 255, 0.84); }
+.plan.grain .price { color: #fff; }
+.note { margin-top: 30px; text-align: center; font-size: 16px; color: var(--ink-3); }
+
+.cta { padding: 136px 0 20px; text-align: center; background-image: var(--grain), radial-gradient(70% 60% at 50% 0%, rgba(150, 165, 255, 0.34), rgba(150, 165, 255, 0) 70%); background-size: 200px 200px, 100% 100%; background-blend-mode: overlay, normal; }
+.app-tile { display: grid; place-items: center; width: 118px; height: 118px; margin: 0 auto 36px; border-radius: 30px; background: linear-gradient(160deg, #fff, #eceffb); box-shadow: inset 0 -3px 0 rgba(40, 50, 140, 0.08), 0 2px 4px rgba(4, 10, 60, 0.18), 0 24px 48px rgba(4, 10, 60, 0.34); }
+.app-tile span { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, var(--coral) 10%, #b98cf0 55%, var(--blue) 95%); color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35); }
+.app-tile .i { width: 30px; height: 30px; }
+.cta .h2 { max-width: 13ch; margin: 0 auto; color: #fff; }
+.cta .btn { margin-top: 36px; }
+.cta-small { margin-top: 16px; font-size: 13.5px; color: rgba(255, 255, 255, 0.74); }
+.also-wrap { max-width: 760px; margin: 88px auto 0; }
+.also-wrap .rule { max-width: none; }
+.also { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 64px; margin-top: 30px; }
+.also a { display: flex; align-items: center; gap: 14px; text-align: left; text-decoration: none; }
+.also a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.also-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #fff; color: var(--volt); box-shadow: 0 8px 18px rgba(4, 10, 60, 0.24); }
+.also-ico .i { width: 22px; height: 22px; }
+.also b { display: block; font-size: 16px; font-weight: 700; }
+.also small { display: block; font-size: 13.5px; color: rgba(255, 255, 255, 0.74); }
+
+.site-foot { padding: 56px 0 60px; }
+.site-foot .squiggle { background-image: var(--sq-light); margin-bottom: 48px; }
+.foot { display: grid; justify-items: center; gap: 18px; text-align: center; }
+.credits { display: flex; flex-wrap: wrap; justify-content: center; font-size: 14px; line-height: 1.8; color: rgba(255, 255, 255, 0.74); }
+.credits li:not(:last-child)::after { content: "·"; margin: 0 0.55em; color: rgba(255, 255, 255, 0.45); }
+.credits a, .foot-link { color: #fff; text-decoration-color: rgba(255, 255, 255, 0.4); text-underline-offset: 3px; }
+.foot-link { font-size: 14.5px; font-weight: 650; }
+
+@media (max-width: 1180px) {
+  .win { grid-template-columns: minmax(0, 1fr) 336px; }
+  .side { display: none; }
+  .more { display: none; }
+  .stamp { left: auto; right: -132px; }
+}
+@media (max-width: 1080px) {
+  .dev-grid { grid-template-columns: minmax(0, 1fr); max-width: 680px; margin-inline: auto; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; margin-inline: auto; }
+}
+@media (max-width: 960px) {
+  .cards { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; }
+  .how-card { min-height: 0; }
+  .cta-row { display: block; }
+  .stamp { position: relative; left: auto; right: auto; top: auto; width: 92px; height: 92px; margin: 30px auto -6px; }
+}
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 36px); }
+  .nav { flex-wrap: wrap; gap: 10px 16px; min-height: 0; padding: 14px 0 12px; }
+  .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 10px; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { font-size: 14px; }
+  .announce { min-height: 0; padding: 14px 18px 16px; font-size: 15px; text-wrap: balance; }
+  .announce-tile { display: none; }
+  .hero { padding-bottom: 72px; }
+  .hero-copy { padding-top: 46px; }
+  .lede { margin-top: 22px; }
+  .cta-row { margin-top: 30px; }
+  .actions { flex-direction: column; align-items: stretch; max-width: 360px; margin: 0 auto; }
+  .stage { margin-top: 30px; }
+  .win { grid-template-columns: minmax(0, 1fr); height: auto; gap: 6px; padding: 6px; border-radius: 18px; font-size: 13px; }
+  .side { display: flex; flex-direction: row; align-items: center; gap: 8px; padding: 2px 2px 0; }
+  .side > :not(.side-top):not(.url) { display: none; }
+  .side-top { padding: 0 4px; }
+  .arrows { display: none; }
+  .url { flex: 1; height: 30px; }
+  .page { height: 236px; border-radius: 11px; }
+  .pg-bar { gap: 10px; padding: 9px 12px; }
+  .pg-logo i { display: none; }
+  .pg-logo::before { width: 18px; height: 18px; border-radius: 6px; }
+  .pg-search { height: 28px; font-size: 12px; }
+  .pg-body { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .pg-gallery { grid-template-rows: minmax(0, 1fr); }
+  .pg-thumbs, .pg-crumb, .pg-lines, .pg-stars, .pg-label { display: none; }
+  .pg-info { gap: 7px; }
+  .pg-title { font-size: 14.5px; }
+  .pg-price { font-size: 17px; }
+  .pg-sizes { gap: 4px; }
+  .pg-sizes span { height: 25px; font-size: 11.5px; border-radius: 7px; }
+  .pg-add { height: 31px; margin-top: 2px; font-size: 12.5px; border-radius: 8px; }
+  .cursor { right: 6px; top: 16px; }
+  .cursor span { display: none; }
+  .agent { border-radius: 11px; }
+  .ag-body { padding: 12px; gap: 11px; }
+  .how { padding-bottom: 96px; }
+  .facts { padding: 28px 0 26px; }
+  .facts .squiggle { width: calc(100% - 36px); margin-top: 24px; }
+  .head { margin-bottom: 40px; }
+  .rule { margin-bottom: 20px; }
+  .how-cap { padding: 28px 22px 0; }
+  .ill { min-height: 230px; margin: 24px 10px 0; padding: 24px 14px 0; }
+  .bench-sec { padding: 96px 0 110px; }
+  .race-frame { border-radius: 14px; }
+  .race-play span { height: 52px; padding: 0 22px 0 18px; font-size: 16px; }
+  .race-play .i { width: 17px; height: 17px; }
+  .stats { gap: 12px; margin-top: 32px; }
+  .stat { padding: 20px 16px 18px; border-radius: 22px; }
+  .stat-what { font-size: 15.5px; }
+  .stat .mcp { display: none; }
+  .earlier { margin-top: 64px; }
+  .bench-grid { grid-template-columns: minmax(0, 1fr); }
+  .bench { padding: 26px 20px 24px; border-radius: 26px; }
+  .bar-row { grid-template-columns: 70px minmax(0, 1fr) 64px; gap: 10px; }
+  .val { font-size: 14.5px; }
+  .dev { padding: 104px 0 112px; }
+  .code { padding: 16px 18px 20px; }
+  .code pre { font-size: 13.5px; }
+  .agent-view { padding: 20px 18px 22px; }
+  .pricing { padding: 104px 0 112px; }
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  .plan { padding: 30px 26px 28px; border-radius: 26px; }
+  .price { font-size: 64px; }
+  .cta { padding-top: 100px; }
+  .app-tile { width: 100px; height: 100px; border-radius: 26px; margin-bottom: 30px; }
+  .app-tile span { width: 58px; height: 58px; }
+  .app-tile .i { width: 26px; height: 26px; }
+  .also-wrap { margin-top: 64px; }
+  .also { flex-direction: column; align-items: center; gap: 18px; }
+  .also li { width: 220px; }
+  .credits { flex-direction: column; }
+  .credits li { text-wrap: balance; }
+  .credits li:not(:last-child)::after { content: none; }
+}
+@media (max-width: 374px) {
+  .nav-links a { font-size: 13px; }
+  .hero h1 { font-size: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .stamp svg, .marquee-track, .shimmer, .ag-steps .now .ag-ico::after { animation: none; }
+  .btn, .btn:hover { transform: none; transition: none; }
+  .race-play span, .race-play:hover span { transform: none; transition: none; }
+  .marquee { -webkit-mask: none; mask: none; }
+  .marquee-track { width: auto; justify-content: center; }
+  .marquee ul { flex: 1; flex-wrap: wrap; justify-content: center; gap: 8px 0; padding: 0 18px; }
+  .marquee ul + ul { display: none; }
+  .marquee li { white-space: normal; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2c.6 4.6 2.4 7.4 10 10-7.6 2.6-9.4 5.4-10 10-.6-4.6-2.4-7.4-10-10 7.6-2.6 9.4-5.4 10-10z" fill="currentColor"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.5 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.5-3.5-8.5s1.1-5.9 3.5-8.5z" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="pointer" viewBox="0 0 24 24"><path d="M5 3v15.5l4.2-3.9 2.8 6 2.6-1.2-2.8-5.9h5.8z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24"><path d="M3 4h2.4l2.1 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19.6" r="1.6" fill="currentColor"/><circle cx="17" cy="19.6" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 4.5v15M6 13.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 19.5v-15M6 10.5l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="term" viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M12.5 17H19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="braces" viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V9c0 1.3-.8 3-2.2 3C5.2 12 6 13.7 6 15v1.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V9c0 1.3.8 3 2.2 3-1.4 0-2.2 1.7-2.2 3v1.5c0 2-1 3-3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7.5 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L9 3.74a1 1 0 0 0-1.5.86z" fill="currentColor"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2.2 12c2.4-4.4 5.7-6.6 9.8-6.6s7.4 2.200 9.800 6.600c-2.400 4.400-5.700 6.600-9.800 6.600S4.600 16.400 2.200 12z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></symbol>
+  <symbol id="okay" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="m7.2 12.500 3.200 3.200 6.400-6.900" fill="none" stroke="#f7eef0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="shoe" viewBox="0 0 240 112"><ellipse cx="122" cy="104" rx="104" ry="6" fill="#1e2a6e" fill-opacity=".09"/><path d="M24 84c-2-14 6-22 22-24l50-8c12-2 20-10 26-22l6-10c2-4 7-5 11-3l37 11c12 3 24 2 34-2 8-3 14 2 14 10v48z" fill="#fff" stroke="#d6d9e6" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 84h212v10c0 5-4 9-9 9H25c-5 0-9-4-9-9z" fill="#f1f2f7" stroke="#d6d9e6" stroke-width="2.2" stroke-linejoin="round"/><path d="M30 77h188" stroke="#e3e5ee" stroke-width="2" stroke-dasharray="4 5"/><path d="M99 50l12 8M107 41l12 8M114 32l11 7" stroke="#c4c8d8" stroke-width="3.2" stroke-linecap="round"/><path d="M182 32c6 14 7 30 4 45" fill="none" stroke="#eceef5" stroke-width="5" stroke-linecap="round"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero grain wb">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="brand" href="#main"><span class="dot" aria-hidden="true"></span>Half Dome</a>
+    <ul class="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#benchmarks">Benchmarks</a></li>
+      <li><a href="#developers">For developers</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a class="btn btn-white btn-sm" href="https://github.com/abed42/halfdome">GitHub</a>
+  </nav>
+  <a class="announce" href="https://github.com/abed42/halfdome"><span class="announce-text">Built in a day at Arctic Express 2026 · see the code →</span><span class="announce-tile" aria-hidden="true"></span></a>
+
+  <div class="wrap hero-copy">
+    <div class="hero-top">
+    <h1>Every tab can be an agent.</h1>
+    <p class="lede">Ask Half Dome to do something and the tab does it. It reads the web, clicks for you, shows every step, and asks before it buys.</p>
+    <div class="cta-row">
+      <div class="actions">
+        <a class="btn btn-white" href="https://github.com/abed42/halfdome"><svg class="i" aria-hidden="true"><use href="#spark"/></svg>Get Half Dome</a>
+        <a class="btn btn-deep" href="#race"><svg class="i" aria-hidden="true"><use href="#play"/></svg>Watch the race</a>
+      </div>
+      <span class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="ring" d="M60 14a46 46 0 1 1 0 92a46 46 0 1 1 0-92"/></defs>
+          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.5 4" stroke-linecap="round" opacity=".75"/>
+          <text class="stamp-text"><textPath href="#ring" textLength="286" lengthAdjust="spacing">AGENT TABS · ASK · WATCH · APPROVE ·</textPath></text>
+          <path d="M60 44c.8 7.4 3.8 11.9 16 16-12.2 4.1-15.2 8.6-16 16-.8-7.4-3.8-11.9-16-16 12.2-4.1 15.2-8.6 16-16z" fill="currentColor"/>
+        </svg>
+      </span>
+    </div>
+    <a class="more" href="#how">More<br>details<svg viewBox="0 0 12 70" aria-hidden="true"><path d="M6 2q4.5 4 0 8t0 8 0 8 0 8 0 8 0 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M1.5 58.5 6 64l4.5-5.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+
+    <div class="stage">
+      <div class="win" role="img" aria-label="A Half Dome window. In the Shopping space, the Skroutz tab is an agent tab. The Agent panel on the right shows the task “Buy white Nike Air Force 1 '07 in size 42 on Skroutz”: it opened skroutz.gr, searched for Air Force 1 '07, chose size 42 and added it to the cart, is opening the cart, and shows a Ready to buy card with Don’t buy and Place order.">
+        <div class="side" aria-hidden="true">
+          <div class="side-top"><span class="lights"><i></i><i></i><i></i></span><span class="arrows"><svg class="i"><use href="#left"/></svg><svg class="i"><use href="#right"/></svg></span></div>
+          <div class="url">skroutz.gr</div>
+          <div class="pins"><span style="--c:#2f45f5"></span><span style="--c:#1c1c1e"></span><span style="--c:#7c5cff"></span><span style="--c:#16a37f"></span></div>
+          <p class="space">Shopping</p>
+          <ul class="tabs">
+            <li class="tab on"><span class="fav" style="--c:#f07c7c"></span><span class="tab-name">Air Force 1 '07 · Skroutz</span><span class="mark">✦</span></li>
+            <li class="tab"><span class="fav" style="--c:#2f45f5"></span><span class="tab-name">Sneaker size guide</span></li>
+            <li class="tab"><span class="fav" style="--c:#f2b84b"></span><span class="tab-name">Compare prices</span></li>
+          </ul>
+          <ul class="tabs">
+            <li class="tab"><svg class="i"><use href="#folder"/></svg><span class="tab-name">Trips</span></li>
+            <li class="tab nested"><span class="fav" style="--c:#16a37f"></span><span class="tab-name">Flights to Tromsø</span></li>
+            <li class="tab nested"><span class="fav" style="--c:#7c5cff"></span><span class="tab-name">Cabins in Lofoten</span></li>
+          </ul>
+          <div class="newtab"><b>+</b>New Tab</div>
+          <div class="spaces"><i class="on"></i><i></i><i></i></div>
+        </div>
+        <div class="page" aria-hidden="true">
+          <div class="pg-bar"><span class="pg-logo"><i></i></span><span class="pg-search"><svg class="i"><use href="#search"/></svg>Air Force 1 '07</span><span class="pg-cart"><svg class="i"><use href="#cart"/></svg><b>1</b></span></div>
+          <div class="pg-body">
+            <div class="pg-gallery">
+              <div class="pg-img"><svg viewBox="0 0 240 112"><use href="#shoe"/></svg></div>
+              <div class="pg-thumbs"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="pg-info">
+              <span class="pg-crumb"></span>
+              <p class="pg-title">Low-top leather sneaker, white</p>
+              <span class="pg-stars"><i></i><i></i><i></i><i></i><i></i></span>
+              <p class="pg-price">€98.95</p>
+              <p class="pg-label">Size (EU)</p>
+              <div class="pg-sizes"><span>40</span><span>41</span><span class="on">42</span><span>43</span><span>44</span><span>45</span></div>
+              <span class="pg-add">Add to cart<span class="cursor"><svg><use href="#pointer"/></svg><span>Agent</span></span></span>
+              <span class="pg-lines"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+        </div>
+        <div class="agent" aria-hidden="true">
+          <div class="ag-head"><span class="ag-badge"><svg class="i"><use href="#spark"/></svg></span>Agent<span class="ag-chip">This tab</span><span class="ag-x"><svg class="i"><use href="#close"/></svg></span></div>
+          <div class="ag-body">
+            <p class="ag-prompt">Buy white Nike Air Force 1 '07 in size 42 on Skroutz</p>
+            <p class="ag-say">On it. I’ll find them on Skroutz, pick size 42, and ask you before I buy.</p>
+            <ol class="ag-steps">
+              <li><span class="ag-ico"><svg class="i"><use href="#globe"/></svg></span>Opening skroutz.gr<span class="ag-ok"><svg class="i"><use href="#check"/></svg></span></li>
+              <li><span class="ag-ico"><svg class="i"><use href="#search"/></svg></span>Searching for Air Force 1 '07<span class="ag-ok"><svg class="i"><use href="#check"/></svg></span></li>
+              <li><span class="ag-ico"><svg class="i"><use href="#pointer"/></svg></span>Choosing size 42<span class="ag-ok"><svg class="i"><use href="#check"/></svg></span></li>
+              <li><span class="ag-ico"><svg class="i"><use href="#cart"/></svg></span>Adding to cart<span class="ag-ok"><svg class="i"><use href="#check"/></svg></span></li>
+              <li class="now"><span class="ag-ico"><svg class="i"><use href="#bag"/></svg></span><span class="shimmer">Opening the cart</span></li>
+            </ol>
+            <div class="ag-buy">
+              <p class="ag-buy-title"><svg class="i"><use href="#bag"/></svg>Ready to buy</p>
+              <div class="ag-item"><span class="ag-thumb"><svg viewBox="0 0 240 112"><use href="#shoe"/></svg></span><span><b>Nike Air Force 1 '07</b><small>White · EU 42</small></span><span class="ag-total">€98.95</span></div>
+              <div class="ag-actions"><span>Don’t buy</span><span class="yes">Place order</span></div>
+            </div>
+          </div>
+          <div class="ag-input">Ask a follow-up…<b><svg class="i"><use href="#up"/></svg></b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="how cream" id="how">
+    <div class="facts">
+      <div class="marquee" role="region" aria-label="Half Dome in short">
+        <div class="marquee-track">
+          <ul>
+            <li>1.8× faster on a real shop</li>
+            <li>6.2× fewer input tokens</li>
+            <li>Asks before it buys</li>
+            <li>Never types your passwords or card numbers</li>
+            <li>Works with Claude Code and Codex</li>
+            <li>Reads the web with Keenable</li>
+            <li>Pay per task with CREEM</li>
+            <li>Built in a day at Arctic Express 2026</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>1.8× faster on a real shop</li>
+            <li>6.2× fewer input tokens</li>
+            <li>Asks before it buys</li>
+            <li>Never types your passwords or card numbers</li>
+            <li>Works with Claude Code and Codex</li>
+            <li>Reads the web with Keenable</li>
+            <li>Pay per task with CREEM</li>
+            <li>Built in a day at Arctic Express 2026</li>
+          </ul>
+        </div>
+      </div>
+      <span class="squiggle" aria-hidden="true"></span>
+    </div>
+    <div class="wrap">
+      <div class="head">
+        <p class="rule">How it works</p>
+        <h2 class="h2 dark"><span class="w w-blue"><svg aria-hidden="true"><use href="#spark"/></svg>Ask,</span> <span class="w w-soft"><svg aria-hidden="true"><use href="#eye"/></svg>watch,</span> <span class="w w-coral"><svg aria-hidden="true"><use href="#okay"/></svg>approve.</span></h2>
+        <p class="sub">Type the task, watch the tab do it, and nothing is bought until you say yes.</p>
+      </div>
+      <ol class="cards">
+        <li class="how-card">
+          <div class="how-cap">
+            <h3><span class="num">1</span>Ask</h3>
+            <p>Type a task in the command bar and pick Ask agent.</p>
+          </div>
+          <div class="ill" aria-hidden="true">
+            <div class="mini">
+              <div class="mini-input"><svg class="i"><use href="#search"/></svg><span>Buy white Nike Air Force 1 '07 in size 42…</span></div>
+              <div class="mini-rows">
+                <div class="mini-row on"><span class="mini-ico agent"><svg class="i"><use href="#spark"/></svg></span><span><b>Ask agent</b><small>Does it in this tab</small></span><kbd>↵</kbd></div>
+                <div class="mini-row"><span class="mini-ico"><svg class="i"><use href="#search"/></svg></span><span>Search with Keenable</span></div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="how-card">
+          <div class="how-cap">
+            <h3><span class="num">2</span>Watch</h3>
+            <p>The tab does the work. Keenable reads the pages, the tab clicks and types, and you see every step.</p>
+          </div>
+          <div class="ill" aria-hidden="true">
+            <div class="mini log">
+              <ol class="ag-steps">
+                <li><span class="ag-ico"><svg class="i"><use href="#search"/></svg></span>Read the listings with Keenable<span class="ag-ok"><svg class="i"><use href="#check"/></svg></span></li>
+                <li><span class="ag-ico"><svg class="i"><use href="#globe"/></svg></span>Opened the Air Force 1 '07<span class="ag-ok"><svg class="i"><use href="#check"/></svg></span></li>
+                <li><span class="ag-ico"><svg class="i"><use href="#pointer"/></svg></span>Picked white, size 42<span class="ag-ok"><svg class="i"><use href="#check"/></svg></span></li>
+                <li class="now"><span class="ag-ico"><svg class="i"><use href="#cart"/></svg></span><span class="shimmer">Adding to cart…</span></li>
+              </ol>
+            </div>
+          </div>
+        </li>
+        <li class="how-card">
+          <div class="how-cap">
+            <h3><span class="num">3</span>Approve</h3>
+            <p>Before anything is bought, Half Dome shows you the item and the total and waits for your yes. It never types your passwords or card numbers.</p>
+          </div>
+          <div class="ill" aria-hidden="true">
+            <div class="mini approve">
+              <p class="approve-title"><svg class="i"><use href="#bag"/></svg>Place this order?</p>
+              <div class="item"><span class="ag-thumb"><svg viewBox="0 0 240 112"><use href="#shoe"/></svg></span><span><b>Nike Air Force 1 '07</b><small>White · EU 42</small></span></div>
+              <div class="total"><span>Total</span><b>€98.95</b></div>
+              <div class="choices"><span class="choice">Don’t buy</span><span class="choice yes">Place order</span></div>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bench-sec wt" id="benchmarks">
+    <div class="wrap">
+      <div class="head">
+        <p class="rule blue">Benchmarks</p>
+        <h2 class="h2 blue">1.8× faster on a sixth of the tokens.</h2>
+        <p class="sub">One real task: “Buy white Nike Air Force 1 '07 in size 42 on Skroutz”, signed out, stopping at the cart. The same model (Claude Sonnet 5.5 through Claude Code) drove the same browser engine through Playwright MCP 0.0.86 and through the Half Dome tab.</p>
+      </div>
+      <figure class="race" id="race">
+        <div class="race-frame">
+          <video controls playsinline preload="none" poster="race-poster.jpg" width="1920" height="1080" aria-label="Screen recording: Claude Code with Playwright MCP and Claude Code with Half Dome do the same Skroutz task side by side">
+            <source src="half-dome-vs-playwright.mp4" type="video/mp4">
+          </video>
+          <button class="race-play" type="button" data-play hidden><span><svg class="i" aria-hidden="true"><use href="#play"/></svg>Watch the race</span></button>
+        </div>
+        <figcaption>Both agents on the same task, side by side, in 83 seconds.</figcaption>
+      </figure>
+      <ul class="stats">
+        <li class="stat">
+          <p class="stat-big">1.8×</p>
+          <p class="stat-what">faster</p>
+          <div class="vs">
+            <div class="vs-row pw"><span class="who">Playwright<span class="mcp"> MCP</span></span><span class="val">49.3 s</span><span class="track"><span class="bar" style="--w:100%"></span></span></div>
+            <div class="vs-row hd"><span class="who">Half Dome</span><span class="val">27.1 s</span><span class="track"><span class="bar" style="--w:54.97%"></span></span></div>
+          </div>
+        </li>
+        <li class="stat">
+          <p class="stat-big">6.2×</p>
+          <p class="stat-what">fewer input tokens</p>
+          <div class="vs">
+            <div class="vs-row pw"><span class="who">Playwright<span class="mcp"> MCP</span></span><span class="val">250,774</span><span class="track"><span class="bar" style="--w:100%"></span></span></div>
+            <div class="vs-row hd"><span class="who">Half Dome</span><span class="val">40,598</span><span class="track"><span class="bar" style="--w:16.19%"></span></span></div>
+          </div>
+        </li>
+        <li class="stat">
+          <p class="stat-big">2.4×</p>
+          <p class="stat-what">cheaper</p>
+          <div class="vs">
+            <div class="vs-row pw"><span class="who">Playwright<span class="mcp"> MCP</span></span><span class="val">$0.098</span><span class="track"><span class="bar" style="--w:100%"></span></span></div>
+            <div class="vs-row hd"><span class="who">Half Dome</span><span class="val">$0.042</span><span class="track"><span class="bar" style="--w:42.35%"></span></span></div>
+          </div>
+        </li>
+        <li class="stat">
+          <p class="stat-big">1.9×</p>
+          <p class="stat-what">fewer tool calls</p>
+          <div class="vs">
+            <div class="vs-row pw"><span class="who">Playwright<span class="mcp"> MCP</span></span><span class="val">15</span><span class="track"><span class="bar" style="--w:100%"></span></span></div>
+            <div class="vs-row hd"><span class="who">Half Dome</span><span class="val">8</span><span class="track"><span class="bar" style="--w:53.33%"></span></span></div>
+          </div>
+        </li>
+      </ul>
+      <p class="fineprint">Medians of 3 alternating takes per tool, measured on 3 December 2026 with a fresh browser profile for every take; the video shows the median take of each. All six takes ended with the same cart: the all-white CW2288-111 in size 42, at €98.95. Every take, including a first round from before today’s tab-server fix, is in <a href="https://github.com/abed42/halfdome/blob/main/demo/out/takes.md">demo/out/takes.md</a>.</p>
+      <div class="earlier">
+        <p class="rule">Earlier runs</p>
+        <p class="earlier-note">Measured this morning, before today’s rewrite of the tab.</p>
+        <div class="bench-grid">
+          <article class="bench" data-bench="checkout">
+            <h3>Checkout on a test shop</h3>
+            <p class="runs">3 runs each · before today’s rewrite</p>
+            <p class="take">4.4× fewer input tokens</p>
+            <div class="metric">
+              <div class="metric-head"><h4>Cost</h4><span>lower is better</span></div>
+              <div class="bars">
+                <div class="bar-row pw"><span class="who">Playwright</span><span class="track"><span class="bar" style="--w:100%"></span></span><span class="val">$0.041</span></div>
+                <div class="bar-row hd"><span class="who">Half Dome</span><span class="track"><span class="bar" style="--w:41.46%"></span></span><span class="val">$0.017</span></div>
+              </div>
+            </div>
+            <div class="metric">
+              <div class="metric-head"><h4>Input tokens</h4><span>lower is better</span></div>
+              <div class="bars">
+                <div class="bar-row pw"><span class="who">Playwright</span><span class="track"><span class="bar" style="--w:100%"></span></span><span class="val">102,742</span></div>
+                <div class="bar-row hd"><span class="who">Half Dome</span><span class="track"><span class="bar" style="--w:22.88%"></span></span><span class="val">23,507</span></div>
+              </div>
+            </div>
+            <div class="metric">
+              <div class="metric-head"><h4>Time</h4><span>lower is better</span></div>
+              <div class="bars">
+                <div class="bar-row pw"><span class="who">Playwright</span><span class="track"><span class="bar" style="--w:100%"></span></span><span class="val">25.7 s</span></div>
+                <div class="bar-row hd"><span class="who">Half Dome</span><span class="track"><span class="bar" style="--w:70.04%"></span></span><span class="val">18.0 s</span></div>
+              </div>
+            </div>
+          </article>
+          <article class="bench" data-bench="mind2web">
+            <h3>Look-ups: 20 <span class="nw">Online-Mind2Web</span> tasks</h3>
+            <p class="runs">1 run each · before today’s rewrite</p>
+            <p class="take even">A tie</p>
+            <div class="metric">
+              <div class="metric-head"><h4>Success</h4><span>higher is better</span></div>
+              <div class="bars">
+                <div class="bar-row pw"><span class="who">Playwright</span><span class="track"><span class="bar" style="--w:70%"></span></span><span class="val">70%</span></div>
+                <div class="bar-row hd"><span class="who">Half Dome</span><span class="track"><span class="bar" style="--w:65%"></span></span><span class="val">65%</span></div>
+              </div>
+            </div>
+            <div class="metric">
+              <div class="metric-head"><h4>Total cost</h4><span>lower is better</span></div>
+              <div class="bars">
+                <div class="bar-row pw"><span class="who">Playwright</span><span class="track"><span class="bar" style="--w:100%"></span></span><span class="val">$0.57</span></div>
+                <div class="bar-row hd"><span class="who">Half Dome</span><span class="track"><span class="bar" style="--w:92.98%"></span></span><span class="val">$0.53</span></div>
+              </div>
+            </div>
+            <div class="metric">
+              <div class="metric-head"><h4>Median time</h4><span>lower is better</span></div>
+              <div class="bars">
+                <div class="bar-row pw"><span class="who">Playwright</span><span class="track"><span class="bar" style="--w:60%"></span></span><span class="val">15 s</span></div>
+                <div class="bar-row hd"><span class="who">Half Dome</span><span class="track"><span class="bar" style="--w:100%"></span></span><span class="val">25 s</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="fineprint">The 20 look-ups are a tie; five were blocked by bot checks for both tools. Graded by our own judge model, not the official evaluator. Tasks from <a href="https://github.com/OSU-NLP-Group/Online-Mind2Web">Online-Mind2Web</a> (OSU NLP Group, CC BY 4.0). Reproduce with the scripts in the <a href="https://github.com/abed42/halfdome">repo</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dev grain navy wt wb" id="developers">
+    <div class="wrap">
+      <div class="head">
+        <p class="rule light">For developers</p>
+        <h2 class="h2">Give your coding agent a better browser.</h2>
+        <p class="sub">Start a browser with <code>node browser.mjs</code>, then connect. The tab shows your agent a compact list of what’s on screen, acts by element id, and sends back only what changed.</p>
+      </div>
+      <div class="dev-grid">
+        <div class="code-stack">
+          <div class="code">
+            <div class="code-head"><span>Claude Code</span><button class="copy" type="button" data-copy hidden aria-live="polite">Copy</button></div>
+            <pre><code>claude mcp add halfdome -- node <span class="nw">/path/to/halfdome/src/tab-server.mjs</span> <span class="nw">--port 9222</span></code></pre>
+          </div>
+          <div class="code">
+            <div class="code-head"><span>Codex</span><button class="copy" type="button" data-copy hidden aria-live="polite">Copy</button></div>
+            <pre><code>codex mcp add halfdome -- node <span class="nw">/path/to/halfdome/src/tab-server.mjs</span> <span class="nw">--port 9222</span></code></pre>
+          </div>
+        </div>
+        <figure class="agent-view">
+          <figcaption>What your agent sees</figcaption>
+          <div class="call">click e17216</div>
+          <pre class="out">Clicked "Choose size"
+Changed:
+<span class="add">+ dialog:</span>
+<span class="add">+ # Size</span>
+<span class="add">+ <span class="id">[e17881]</span> button "41"</span>
+<span class="add">+ <span class="id">[e17885]</span> button "42"</span>
+<span class="add">+ <span class="id">[e17963]</span> button "Add" (disabled)</span>
+(617 more lines gone, hidden behind the dialog or removed)</pre>
+          <div class="call">click e17885</div>
+          <pre class="out">Clicked "42"
+Changed:
+<span class="add">+ €98.95 Free shipping</span>
+<span class="add">+ <span class="id">[e30596]</span> button "Add"</span>
+<span class="del">- <span class="id">[e17963]</span> button "Add" (disabled)</span></pre>
+          <p class="agent-note">Two results from the take in the video, translated from Greek; the first is shortened. The second one is 89 tokens.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing cream" id="pricing">
+    <div class="wrap">
+      <div class="head">
+        <p class="rule">Pricing</p>
+        <h2 class="h2 dark">Start free.</h2>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>Free</h3>
+          <p class="price">€0</p>
+          <p class="plan-desc">3 agent tasks to try it</p>
+          <a class="btn btn-dark" href="https://github.com/abed42/halfdome">Try it free</a>
+        </article>
+        <article class="plan grain">
+          <h3>100 agent tasks</h3>
+          <p class="price">€9<small>one-time</small></p>
+          <p class="plan-desc">Paid securely through CREEM.</p>
+          <a class="btn btn-white" href="https://github.com/abed42/halfdome">Get Half Dome</a>
+        </article>
+      </div>
+      <p class="note">You only pay for agent tasks; browsing is free.</p>
+    </div>
+  </section>
+
+  <section class="cta grain wt" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="app-tile" aria-hidden="true"><span><svg class="i"><use href="#spark"/></svg></span></div>
+      <h2 class="h2" id="cta-title">Ready to hand a tab to your agent?</h2>
+      <a class="btn btn-white" href="https://github.com/abed42/halfdome"><svg class="i" aria-hidden="true"><use href="#spark"/></svg>Get Half Dome</a>
+      <p class="cta-small">3 agent tasks free, then 100 for €9</p>
+      <div class="also-wrap">
+        <p class="rule light">Also works with</p>
+        <ul class="also">
+          <li><a href="#developers"><span class="also-ico" aria-hidden="true"><svg class="i"><use href="#term"/></svg></span><span><b>Claude Code</b><small>Connect over MCP →</small></span></a></li>
+          <li><a href="#developers"><span class="also-ico" aria-hidden="true"><svg class="i"><use href="#braces"/></svg></span><span><b>Codex</b><small>Connect over MCP →</small></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot grain">
+  <div class="wrap foot">
+    <span class="squiggle" aria-hidden="true" style="width:100%"></span>
+    <a class="brand" href="#main"><span class="dot" aria-hidden="true"></span>Half Dome</a>
+    <ul class="credits">
+      <li>Built at Arctic Express 2026</li>
+      <li>A fork of the open-source <a href="https://github.com/ardia-browser/ardia">Ardia</a> browser</li>
+      <li>Reading by <a href="https://keenable.ai">Keenable</a></li>
+      <li>Payments by <a href="https://creem.io">CREEM</a></li>
+      <li>Baseline: <a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a></li>
+    </ul>
+    <a class="foot-link" href="https://github.com/abed42/halfdome">github.com/abed42/halfdome</a>
+  </div>
+</footer>
+
+<script>
+for (const button of document.querySelectorAll("[data-copy]")) {
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    const command = button.closest(".code").querySelector("code").textContent;
+    try {
+      await navigator.clipboard.writeText(command);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
+    setTimeout(() => { button.textContent = "Copy"; }, 1600);
+  });
+}
+const raceVideo = document.querySelector(".race-frame video");
+const racePlay = document.querySelector("[data-play]");
+if (raceVideo && racePlay) {
+  raceVideo.controls = false;
+  racePlay.hidden = false;
+  const start = () => {
+    racePlay.hidden = true;
+    raceVideo.controls = true;
+  };
+  racePlay.addEventListener("click", () => {
+    start();
+    raceVideo.play();
+  });
+  raceVideo.addEventListener("play", start);
+}
+</script>
+</body>
+</html>
