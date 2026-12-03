@@ -1,0 +1,4 @@
+[submodule "browser"]
+	path = browser
+	url = https://github.com/abed42/half-dome.git
+	branch = main

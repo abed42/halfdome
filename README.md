@@ -59,11 +59,18 @@ Options: `node demo.mjs <start URL>`, `--halfdome "/path/to/Half Dome.app"` to u
 
 ### The Half Dome app
 
-There's nothing to build in this repo: it's plain Node with no dependencies, and everything above works in Chrome. The
-Half Dome browser itself is a fork of Ardia with a Chromium engine. Its source is at
-[abed42/half-dome](https://github.com/abed42/half-dome) (branch `halfdome`), and it takes Xcode, CocoaPods and a
-prebuilt engine download to build, so during the hackathon the team shares a ready build directly (Apple silicon Macs
-only). With a build in hand:
+The agent tab, the runner and the Agent panel are plain Node with no dependencies, and everything above works in Chrome.
+The Half Dome browser itself is in `browser/`: a git submodule pointing at
+[abed42/half-dome](https://github.com/abed42/half-dome), a snapshot of our fork of the open-source
+[Ardia](https://github.com/ardia-browser/ardia) browser (React Native on macOS over a Chromium engine). Nearly all of
+that code is Ardia's. What we changed is listed in its commit message:
+- branding from late November;
+- at this hackathon: the New Tab page's tucked mark and recent tabs with previews, ⌘T always giving the browser window
+  the keyboard, an app icon drawn from the New Tab mark, and a bundled-build fix;
+- the plugin hooks the Agent panel uses, which come from Ardia's plugin system.
+
+Fetch it with `git submodule update --init` (190 MB). Building it takes Xcode, CocoaPods and a prebuilt engine
+download, so during the hackathon the team shares a ready build directly (Apple silicon Macs only). With a build in hand:
 
 1. Unzip it and move `Half Dome.app` to Applications.
 2. The build isn't notarized, so clear the download quarantine once:
