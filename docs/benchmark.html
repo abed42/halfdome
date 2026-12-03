@@ -1,230 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1600">
-<title>Half Dome benchmark: same agent, a fraction of the browser bill</title>
+<title>Half Dome vs Playwright MCP: time and tokens</title>
 <style>
-:root {
-  --ink: #111827;
-  --ink-2: #374151;
-  --ink-3: #6b7280;
-  --rule: #eceef1;
-  --half-dome: #2563eb;
-  --playwright: #e5e7eb;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: #ffffff; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: var(--ink);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-.page {
-  width: 1600px;
-  min-height: 1000px;
-  margin: 0 auto;
-  padding: 72px 80px 52px;
-  display: flex;
-  flex-direction: column;
-}
-h1 {
-  font-size: 58px;
-  line-height: 1.06;
-  font-weight: 700;
-  letter-spacing: -0.024em;
-}
-.sub {
-  margin-top: 18px;
-  font-size: 22px;
-  line-height: 1.4;
-  color: #4b5563;
-}
-.legend {
-  margin-top: 30px;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  font-size: 15px;
-  color: var(--ink-2);
-}
-.key { display: inline-flex; align-items: center; gap: 9px; font-weight: 500; }
-.swatch { width: 14px; height: 14px; border-radius: 3px; }
-.swatch.half-dome { background: var(--half-dome); }
-.swatch.playwright { background: var(--playwright); }
-.legend .meta { margin-left: auto; color: var(--ink-3); }
-.grid {
-  margin-top: 42px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: 64px;
-}
-section { border-top: 1px solid var(--rule); padding-top: 22px; }
-h2 {
-  font-size: 21px;
-  line-height: 1.35;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  margin-bottom: 26px;
-}
-h2 .sample {
-  display: block;
-  margin-top: 3px;
-  font-size: 15px;
-  line-height: 1.4;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--ink-3);
-}
-.metric { margin-bottom: 24px; }
-h3 {
-  font-size: 16px;
-  line-height: 1.3;
-  font-weight: 600;
-  color: var(--ink-2);
-  margin-bottom: 9px;
-}
-h3 .direction { font-weight: 400; color: var(--ink-3); margin-left: 6px; }
-.row {
-  display: grid;
-  grid-template-columns: 132px 1fr;
-  align-items: center;
-  height: 32px;
-}
-.row + .row { margin-top: 5px; }
-.tool { font-size: 16px; white-space: nowrap; }
-.track { position: relative; height: 24px; margin-right: 84px; }
-.bar { position: relative; height: 100%; border-radius: 0 4px 4px 0; }
-.value {
-  position: absolute;
-  left: calc(100% + 10px);
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 17px;
-  white-space: nowrap;
-}
-.half-dome .tool { font-weight: 600; color: var(--ink); }
-.half-dome .bar { background: var(--half-dome); }
-.half-dome .value { font-weight: 650; color: var(--ink); }
-.playwright .tool { font-weight: 500; color: var(--ink-3); }
-.playwright .bar { background: var(--playwright); }
-.playwright .value { font-weight: 550; color: var(--ink-3); }
-.note {
-  margin-top: 2px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--ink-3);
-}
-.note strong { font-weight: 600; color: var(--ink-2); }
-footer {
-  margin-top: auto;
-  border-top: 1px solid var(--rule);
-  padding-top: 18px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--ink-3);
-}
-code {
-  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 13px;
-  color: var(--ink-2);
-  background: #f3f4f6;
-  padding: 2px 6px;
-  border-radius: 4px;
-}
+  :root { --hd: #2563eb; --pw: #c9ccd3; --ink: #1c1c1e; --muted: #6b6b70; --line: #ececf0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; }
+  main { width: 1600px; height: 1000px; padding: 56px 72px 40px; display: flex; flex-direction: column; }
+  h1 { margin: 0; font-size: 40px; letter-spacing: -0.02em; font-weight: 750; }
+  .sub { margin: 10px 0 0; color: var(--muted); font-size: 18px; }
+  .legend { display: flex; gap: 28px; margin: 22px 0 0; font-size: 16px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 10px; }
+  .sw { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 30px; flex: 1; }
+  h2 { margin: 0 0 18px; font-size: 22px; font-weight: 700; }
+  h2 small { color: var(--muted); font-weight: 500; font-size: 15px; margin-left: 8px; }
+  .task { margin: 0 0 18px; }
+  .task-name { font-size: 15px; font-weight: 600; margin: 0 0 6px; display: flex; justify-content: space-between; }
+  .task-name em { font-style: normal; font-weight: 600; color: var(--hd); }
+  .task-name em.even { color: var(--muted); }
+  .task-name em.worse { color: #b45309; }
+  .row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; margin: 3px 0; }
+  .who { font-size: 13px; color: var(--muted); }
+  .track { position: relative; height: 22px; }
+  .bar { height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar.pw { background: var(--pw); color: #3a3a3f; }
+  .bar.hd { background: var(--hd); color: #fff; }
+  .bar.short { justify-content: flex-start; padding-left: 0; }
+  .bar.short span { position: relative; left: calc(100% + 8px); color: var(--ink); }
+  .foot { margin-top: auto; color: var(--muted); font-size: 13px; line-height: 1.5; border-top: 1px solid var(--line); padding-top: 14px; }
 </style>
 </head>
 <body>
-<main class="page">
-  <h1>Same agent, a fraction of the browser bill</h1>
-  <p class="sub">Claude Code drove the same browser through Playwright MCP or the Half Dome tab. Lower is better, except success.</p>
-
-  <div class="legend">
-    <span class="key"><span class="swatch half-dome"></span>Half Dome tab</span>
-    <span class="key"><span class="swatch playwright"></span>Playwright MCP 0.0.86</span>
-    <span class="meta">Claude Sonnet 5.5 in Claude Code, same browser, measured 3 Dec 2026</span>
-  </div>
-
+<main>
+  <h1>Same agent, same model, same browser. Half Dome finishes sooner on fewer tokens.</h1>
+  <p class="sub">Claude Code (Sonnet) driving a browser through Microsoft's Playwright MCP 0.0.86 versus the Half Dome tab. Medians, measured 3 Dec 2026.</p>
+  <div class="legend"><span><i class="sw" style="background: var(--pw)"></i>Playwright MCP</span><span><i class="sw" style="background: var(--hd)"></i>Half Dome tab</span></div>
   <div class="grid">
     <section>
-      <h2>Real shop: Skroutz, size 42 into the cart<span class="sample">1 run each</span></h2>
-
-      <div class="metric">
-        <h3>End-to-end time</h3>
-        <div class="row half-dome"><span class="tool">Half Dome tab</span><div class="track"><div class="bar" style="width: 36.25%"><span class="value">29 s</span></div></div></div>
-        <div class="row playwright"><span class="tool">Playwright MCP</span><div class="track"><div class="bar" style="width: 100%"><span class="value">80 s</span></div></div></div>
+      <h2>Time to finish <small>seconds, lower is better</small></h2>
+      <div class="task">
+        <div class="task-name">Real shop: Skroutz, size 42 into the cart <em>1.8× faster</em></div>
+        <div class="row"><span class="who">Playwright</span><div class="track"><div class="bar pw" style="width: 100%">49.3 s</div></div></div>
+        <div class="row"><span class="who">Half Dome</span><div class="track"><div class="bar hd" style="width: 55.0%">27.1 s</div></div></div>
       </div>
-
-      <div class="metric">
-        <h3>Cost</h3>
-        <div class="row half-dome"><span class="tool">Half Dome tab</span><div class="track"><div class="bar" style="width: 59.65%"><span class="value">$0.102</span></div></div></div>
-        <div class="row playwright"><span class="tool">Playwright MCP</span><div class="track"><div class="bar" style="width: 100%"><span class="value">$0.171</span></div></div></div>
+      <div class="task">
+        <div class="task-name">Test-shop checkout <em>1.9× faster</em></div>
+        <div class="row"><span class="who">Playwright</span><div class="track"><div class="bar pw" style="width: 45.4%">22.4 s</div></div></div>
+        <div class="row"><span class="who">Half Dome</span><div class="track"><div class="bar hd" style="width: 23.3%">11.5 s</div></div></div>
       </div>
-
-      <div class="metric">
-        <h3>Tool calls</h3>
-        <div class="row half-dome"><span class="tool">Half Dome tab</span><div class="track"><div class="bar" style="width: 35.71%"><span class="value">10</span></div></div></div>
-        <div class="row playwright"><span class="tool">Playwright MCP</span><div class="track"><div class="bar" style="width: 100%"><span class="value">28</span></div></div></div>
+      <div class="task">
+        <div class="task-name">Wikipedia look-up <em>1.2× faster</em></div>
+        <div class="row"><span class="who">Playwright</span><div class="track"><div class="bar pw" style="width: 20.1%">9.9 s</div></div></div>
+        <div class="row"><span class="who">Half Dome</span><div class="track"><div class="bar hd" style="width: 17.2%">8.5 s</div></div></div>
       </div>
-
-      <p class="note">Playwright also added an item it didn’t mean to.</p>
-    </section>
-
-    <section>
-      <h2>Checkout on a test shop<span class="sample">median of 3</span></h2>
-
-      <div class="metric">
-        <h3>Cost</h3>
-        <div class="row half-dome"><span class="tool">Half Dome tab</span><div class="track"><div class="bar" style="width: 41.46%"><span class="value">$0.017</span></div></div></div>
-        <div class="row playwright"><span class="tool">Playwright MCP</span><div class="track"><div class="bar" style="width: 100%"><span class="value">$0.041</span></div></div></div>
+      <div class="task">
+        <div class="task-name">Hacker News top three <em>1.3× faster</em></div>
+        <div class="row"><span class="who">Playwright</span><div class="track"><div class="bar pw" style="width: 17.8%">8.8 s</div></div></div>
+        <div class="row"><span class="who">Half Dome</span><div class="track"><div class="bar hd" style="width: 13.4%">6.6 s</div></div></div>
       </div>
-
-      <div class="metric">
-        <h3>Input tokens</h3>
-        <div class="row half-dome"><span class="tool">Half Dome tab</span><div class="track"><div class="bar" style="width: 22.88%"><span class="value">23,507</span></div></div></div>
-        <div class="row playwright"><span class="tool">Playwright MCP</span><div class="track"><div class="bar" style="width: 100%"><span class="value">102,742</span></div></div></div>
-      </div>
-
-      <div class="metric">
-        <h3>End-to-end time</h3>
-        <div class="row half-dome"><span class="tool">Half Dome tab</span><div class="track"><div class="bar" style="width: 70.04%"><span class="value">18.0 s</span></div></div></div>
-        <div class="row playwright"><span class="tool">Playwright MCP</span><div class="track"><div class="bar" style="width: 100%"><span class="value">25.7 s</span></div></div></div>
-      </div>
-
-      <div class="metric">
-        <h3>Success<span class="direction">(higher is better)</span></h3>
-        <div class="row half-dome"><span class="tool">Half Dome tab</span><div class="track"><div class="bar" style="width: 100%"><span class="value">3/3</span></div></div></div>
-        <div class="row playwright"><span class="tool">Playwright MCP</span><div class="track"><div class="bar" style="width: 100%"><span class="value">3/3</span></div></div></div>
+      <div class="task">
+        <div class="task-name">20 Online-Mind2Web look-ups (median per task) <em class="worse">slower here</em></div>
+        <div class="row"><span class="who">Playwright</span><div class="track"><div class="bar pw" style="width: 28.0%">13.8 s</div></div></div>
+        <div class="row"><span class="who">Half Dome</span><div class="track"><div class="bar hd" style="width: 36.3%">17.9 s</div></div></div>
       </div>
     </section>
-
     <section>
-      <h2>Look-ups: 20 Online-Mind2Web tasks<span class="sample">1 run each</span></h2>
-
-      <div class="metric">
-        <h3>Success<span class="direction">(higher is better)</span></h3>
-        <div class="row half-dome"><span class="tool">Half Dome tab</span><div class="track"><div class="bar" style="width: 92.86%"><span class="value">65%</span></div></div></div>
-        <div class="row playwright"><span class="tool">Playwright MCP</span><div class="track"><div class="bar" style="width: 100%"><span class="value">70%</span></div></div></div>
+      <h2>Input tokens <small>what the model has to read, lower is better</small></h2>
+      <div class="task">
+        <div class="task-name">Real shop: Skroutz, size 42 into the cart <em>6.2× fewer</em></div>
+        <div class="row"><span class="who">Playwright</span><div class="track"><div class="bar pw" style="width: 100%">250,774</div></div></div>
+        <div class="row"><span class="who">Half Dome</span><div class="track"><div class="bar hd" style="width: 16.2%">40,598</div></div></div>
       </div>
-
-      <div class="metric">
-        <h3>Total cost</h3>
-        <div class="row half-dome"><span class="tool">Half Dome tab</span><div class="track"><div class="bar" style="width: 92.98%"><span class="value">$0.53</span></div></div></div>
-        <div class="row playwright"><span class="tool">Playwright MCP</span><div class="track"><div class="bar" style="width: 100%"><span class="value">$0.57</span></div></div></div>
+      <div class="task">
+        <div class="task-name">Test-shop checkout <em>7.8× fewer</em></div>
+        <div class="row"><span class="who">Playwright</span><div class="track"><div class="bar pw" style="width: 41.2%">103,359</div></div></div>
+        <div class="row"><span class="who">Half Dome</span><div class="track"><div class="bar hd short" style="width: 5.3%"><span>13,238</span></div></div></div>
       </div>
-
-      <div class="metric">
-        <h3>Median time</h3>
-        <div class="row half-dome"><span class="tool">Half Dome tab</span><div class="track"><div class="bar" style="width: 100%"><span class="value">25 s</span></div></div></div>
-        <div class="row playwright"><span class="tool">Playwright MCP</span><div class="track"><div class="bar" style="width: 60%"><span class="value">15 s</span></div></div></div>
+      <div class="task">
+        <div class="task-name">Wikipedia look-up <em>2.8× fewer</em></div>
+        <div class="row"><span class="who">Playwright</span><div class="track"><div class="bar pw" style="width: 10.4%; justify-content: flex-start; padding-left: 0"><span style="position: relative; left: calc(100% + 8px); color: var(--ink)">26,137</span></div></div></div>
+        <div class="row"><span class="who">Half Dome</span><div class="track"><div class="bar hd short" style="width: 3.7%"><span>9,341</span></div></div></div>
       </div>
-
-      <p class="note"><strong>A tie on simple look-ups.</strong> Five tasks were blocked by bot checks for both tools in headless Chrome. Graded by our own judge model, not the official evaluator.</p>
+      <div class="task">
+        <div class="task-name">Hacker News top three <em>2.8× fewer</em></div>
+        <div class="row"><span class="who">Playwright</span><div class="track"><div class="bar pw" style="width: 6.9%; justify-content: flex-start; padding-left: 0"><span style="position: relative; left: calc(100% + 8px); color: var(--ink)">17,393</span></div></div></div>
+        <div class="row"><span class="who">Half Dome</span><div class="track"><div class="bar hd short" style="width: 2.5%"><span>6,305</span></div></div></div>
+      </div>
+      <div class="task">
+        <div class="task-name">20 Online-Mind2Web look-ups (median per task) <em>3.5× fewer</em></div>
+        <div class="row"><span class="who">Playwright</span><div class="track"><div class="bar pw" style="width: 14.6%; justify-content: flex-start; padding-left: 0"><span style="position: relative; left: calc(100% + 8px); color: var(--ink)">36,583</span></div></div></div>
+        <div class="row"><span class="who">Half Dome</span><div class="track"><div class="bar hd short" style="width: 4.2%"><span>10,568</span></div></div></div>
+      </div>
     </section>
   </div>
-
-  <footer>Tasks from Online-Mind2Web (OSU NLP Group, CC BY 4.0). Reproduce: <code>node bench/baseline.mjs</code> and <code>node bench/mind2web.mjs</code> in github.com/abed42/halfdome.</footer>
+  <p class="foot">Skroutz: 3 alternating takes per tool in the Half Dome engine, signed out, stopping at the cart (demo/out/takes.md); every take ended with the same all-white pair, size 42. Other tasks: 3 runs each in headless Chrome; Online-Mind2Web: 20 tasks from OSU NLP Group's benchmark (CC BY 4.0), graded by our own judge model, 14/20 passed with Half Dome vs 12/20 with Playwright MCP. Cost per task was lower with Half Dome on the shop and checkout ($0.042 vs $0.098, $0.013 vs $0.043) and about the same on look-ups. Details, including every place Half Dome is worse: docs/benchmarks.md.</p>
 </main>
 </body>
 </html>

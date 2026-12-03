@@ -55,6 +55,8 @@ the Half Dome tab took 11.5 s against 22.4 s and 13k input tokens against 103k.
   <sub>22 seconds into the race: Half Dome (right) is at the cart, Playwright MCP is still picking a size. The whole video plays on the <a href="https://halfdome-site-tau.vercel.app">site</a>.</sub>
 </p>
 
+![Time to finish and input tokens per task: Playwright MCP vs the Half Dome tab, medians](docs/benchmark.png)
+
 What this doesn't show:
 
 - These are small samples, three takes a side. Every take is in [demo/out/takes.md](demo/out/takes.md), including the

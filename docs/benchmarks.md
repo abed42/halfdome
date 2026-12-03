@@ -1,5 +1,17 @@
 # Benchmarks: Half Dome's tab server vs Playwright MCP
 
+![Time to finish and input tokens per task: Playwright MCP vs the Half Dome tab, medians](benchmark.png)
+
+| Task (medians) | Playwright MCP time | Half Dome time | Playwright MCP input tokens | Half Dome input tokens |
+|---|---|---|---|---|
+| Real shop: Skroutz, size 42 into the cart (3 takes each) | 49.3 s | **27.1 s** | 250,774 | **40,598** |
+| Test-shop checkout (3 runs each) | 22.4 s | **11.5 s** | 103,359 | **13,238** |
+| Wikipedia look-up (3 runs each) | 9.9 s | **8.5 s** | 26,137 | **9,341** |
+| Hacker News top three (3 runs each) | 8.8 s | **6.6 s** | 17,393 | **6,305** |
+| 20 Online-Mind2Web look-ups (per task) | **13.8 s** | 17.9 s | 36,583 | **10,568** |
+
+The Skroutz row comes from the recorded race (`demo/out/takes.md`, round 2); the other rows are this document's frozen-copy runs below.
+
 Re-measured on the afternoon of 3 December 2026, after the tab server was rewritten to send much smaller results. The README's numbers are from that morning, before the rewrite; they are shown beside the new ones throughout.
 
 Both tools are driven by the same agent and model (Claude Code 2.1.326, `claude -p --model sonnet`, which resolved to `claude-sonnet-5-5`) in the same browser (headless Chrome 158.0.8127.89). "Playwright MCP" is Microsoft's `@playwright/mcp@0.0.86`; "Half Dome" is `src/tab-server.mjs` with `src/page.mjs`.
